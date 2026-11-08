@@ -1,0 +1,3 @@
+# The evaluation log records the raw SHA-256 of this generated metadata file.
+# Preserve its bytes across checkouts on Windows, macOS, and Linux.
+data/manifest.json -text whitespace=cr-at-eol

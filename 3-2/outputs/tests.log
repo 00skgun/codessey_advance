@@ -1,0 +1,31 @@
+test_headless_capture_and_logs (test_application.ApplicationTests.test_headless_capture_and_logs) ... ok
+test_invalid_learning_rate_fails (test_application.ApplicationTests.test_invalid_learning_rate_fails) ... ok
+test_missing_source_fails (test_application.ApplicationTests.test_missing_source_fails) ... ok
+test_morphology_removes_isolated_noise (test_application.ApplicationTests.test_morphology_removes_isolated_noise) ... ok
+test_pause_snapshot_quit_controls (test_application.ApplicationTests.test_pause_snapshot_quit_controls) ... ok
+test_positive_and_negative_target (test_application.ApplicationTests.test_positive_and_negative_target) ... ok
+test_textureless_target_fails (test_application.ApplicationTests.test_textureless_target_fails) ... ok
+test_all_invalid_and_empty (test_tracking.AssignmentTests.test_all_invalid_and_empty) ... ok
+test_gated_assignment_prioritizes_cardinality (test_tracking.AssignmentTests.test_gated_assignment_prioritizes_cardinality) ... ok
+test_hungarian_can_beat_greedy (test_tracking.AssignmentTests.test_hungarian_can_beat_greedy) ... ok
+test_hungarian_matches_exhaustive_optimum (test_tracking.AssignmentTests.test_hungarian_matches_exhaustive_optimum) ... ok
+test_hungarian_rejects_nonfinite (test_tracking.AssignmentTests.test_hungarian_rejects_nonfinite) ... ok
+test_five_frame_switch_threshold (test_tracking.MetricTests.test_five_frame_switch_threshold) ... ok
+test_ground_truth_association_is_one_to_one (test_tracking.MetricTests.test_ground_truth_association_is_one_to_one) ... ok
+test_missing_frame_numbers_break_runs (test_tracking.MetricTests.test_missing_frame_numbers_break_runs) ... ok
+test_occlusion_excluded_and_breaks_run (test_tracking.MetricTests.test_occlusion_excluded_and_breaks_run) ... ok
+test_run_counts (test_tracking.MetricTests.test_run_counts) ... ok
+test_switch_requires_consecutive_observations (test_tracking.MetricTests.test_switch_requires_consecutive_observations) ... ok
+test_ten_frame_failure_threshold (test_tracking.MetricTests.test_ten_frame_failure_threshold) ... ok
+test_distance_gate (test_tracking.TrackerTests.test_distance_gate) ... ok
+test_expiry_does_not_reuse_id (test_tracking.TrackerTests.test_expiry_does_not_reuse_id) ... ok
+test_identity_and_path (test_tracking.TrackerTests.test_identity_and_path) ... ok
+test_iou_and_iou_tracking (test_tracking.TrackerTests.test_iou_and_iou_tracking) ... ok
+test_kalman_after_short_gap (test_tracking.TrackerTests.test_kalman_after_short_gap) ... ok
+test_reordered_detections_and_unique_assignment (test_tracking.TrackerTests.test_reordered_detections_and_unique_assignment) ... ok
+test_unobserved_track_is_not_reported (test_tracking.TrackerTests.test_unobserved_track_is_not_reported) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.476s
+
+OK

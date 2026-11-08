@@ -1,0 +1,24 @@
+{
+  "frames": 250,
+  "source_fps": 10.0,
+  "elapsed_s": 4.229,
+  "target_frames": 0,
+  "opencv": "4.13.0",
+  "settings": {
+    "source": "data/real/vtest_25s.avi",
+    "target": null,
+    "output": "outputs\\real_demo.avi",
+    "log_dir": "outputs\\real_run",
+    "learning_rate": 0.005,
+    "min_area": 120.0,
+    "max_distance": 80,
+    "max_missed": 15,
+    "assignment": "greedy",
+    "metric": "centroid",
+    "kalman": false,
+    "zone": null,
+    "headless": true,
+    "max_frames": null,
+    "warmup": 5
+  }
+}

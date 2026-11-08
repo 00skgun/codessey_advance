@@ -1,0 +1,212 @@
+[
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 1,
+    "start": 30,
+    "end": 75
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 2,
+    "start": 76,
+    "end": 121
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 3,
+    "start": 122,
+    "end": 167
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 4,
+    "start": 168,
+    "end": 213
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 5,
+    "start": 214,
+    "end": 259
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 6,
+    "start": 260,
+    "end": 305
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 7,
+    "start": 306,
+    "end": 351
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 8,
+    "start": 352,
+    "end": 397
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 9,
+    "start": 398,
+    "end": 443
+  },
+  {
+    "video": "single.avi",
+    "condition": "single",
+    "trial": 10,
+    "start": 444,
+    "end": 489
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 1,
+    "start": 30,
+    "end": 75
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 2,
+    "start": 76,
+    "end": 121
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 3,
+    "start": 122,
+    "end": 167
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 4,
+    "start": 168,
+    "end": 213
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 5,
+    "start": 214,
+    "end": 259
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 6,
+    "start": 260,
+    "end": 305
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 7,
+    "start": 306,
+    "end": 351
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 8,
+    "start": 352,
+    "end": 397
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 9,
+    "start": 398,
+    "end": 443
+  },
+  {
+    "video": "overlap.avi",
+    "condition": "overlap",
+    "trial": 10,
+    "start": 444,
+    "end": 489
+  },
+  {
+    "video": "stop.avi",
+    "condition": "stop",
+    "trial": 1,
+    "start": 30,
+    "end": 121
+  },
+  {
+    "video": "stop.avi",
+    "condition": "stop",
+    "trial": 2,
+    "start": 122,
+    "end": 213
+  },
+  {
+    "video": "stop.avi",
+    "condition": "stop",
+    "trial": 3,
+    "start": 214,
+    "end": 305
+  },
+  {
+    "video": "stop.avi",
+    "condition": "stop",
+    "trial": 4,
+    "start": 306,
+    "end": 397
+  },
+  {
+    "video": "stop.avi",
+    "condition": "stop",
+    "trial": 5,
+    "start": 398,
+    "end": 489
+  },
+  {
+    "video": "lighting.avi",
+    "condition": "lighting",
+    "trial": 1,
+    "start": 30,
+    "end": 121
+  },
+  {
+    "video": "lighting.avi",
+    "condition": "lighting",
+    "trial": 2,
+    "start": 122,
+    "end": 213
+  },
+  {
+    "video": "lighting.avi",
+    "condition": "lighting",
+    "trial": 3,
+    "start": 214,
+    "end": 305
+  },
+  {
+    "video": "lighting.avi",
+    "condition": "lighting",
+    "trial": 4,
+    "start": 306,
+    "end": 397
+  },
+  {
+    "video": "lighting.avi",
+    "condition": "lighting",
+    "trial": 5,
+    "start": 398,
+    "end": 489
+  }
+]

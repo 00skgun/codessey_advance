@@ -1,0 +1,29 @@
+{
+  "frames": 100,
+  "source_fps": 10.0,
+  "elapsed_s": 2.054,
+  "target_frames": 80,
+  "opencv": "4.13.0",
+  "settings": {
+    "source": "data/synthetic/target_demo.avi",
+    "target": "data\\target.png",
+    "output": "outputs\\target_demo.avi",
+    "log_dir": "outputs\\target_run",
+    "learning_rate": 0.005,
+    "min_area": 180,
+    "max_distance": 80,
+    "max_missed": 15,
+    "assignment": "greedy",
+    "metric": "centroid",
+    "kalman": false,
+    "zone": [
+      220,
+      80,
+      160,
+      170
+    ],
+    "headless": true,
+    "max_frames": null,
+    "warmup": 5
+  }
+}

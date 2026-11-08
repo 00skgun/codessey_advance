@@ -1,0 +1,67 @@
+[
+  {
+    "path": "data/synthetic/single.avi",
+    "kind": "synthetic",
+    "fps": 20,
+    "frames": 500,
+    "duration_s": 25,
+    "trials": 10,
+    "sha256": "3b90c6a072e14bd5716cc27e3c34001828951ebda5e0f0371f1f513aa975656a"
+  },
+  {
+    "path": "data/synthetic/overlap.avi",
+    "kind": "synthetic",
+    "fps": 20,
+    "frames": 500,
+    "duration_s": 25,
+    "trials": 10,
+    "sha256": "930fbe04f156d81a02d5f5e0a3e6807b8d77d55c83a6a96f407bd8a38de7de15"
+  },
+  {
+    "path": "data/synthetic/stop.avi",
+    "kind": "synthetic",
+    "fps": 20,
+    "frames": 500,
+    "duration_s": 25,
+    "trials": 5,
+    "sha256": "1fe4e6308ec30bf5891a9d636e7aea300a5d114a84bd5316bbd62edbf2e67f56"
+  },
+  {
+    "path": "data/synthetic/lighting.avi",
+    "kind": "synthetic",
+    "fps": 20,
+    "frames": 500,
+    "duration_s": 25,
+    "trials": 5,
+    "sha256": "12088ab17e9a58bfd328217dbd717acef73d39988a0586a9af234f74060dd031"
+  },
+  {
+    "path": "data/synthetic/target_demo.avi",
+    "kind": "synthetic",
+    "fps": 10,
+    "frames": 100,
+    "duration_s": 10,
+    "target_present_frames": "0-79",
+    "target_absent_frames": "80-99",
+    "sha256": "0b679f2615662b850436c46235324bbce0edb7c6a9eda69e4113848859939fa1"
+  },
+  {
+    "path": "data/real/vtest_25s.avi",
+    "kind": "real",
+    "source": "https://raw.githubusercontent.com/opencv/opencv/4.10.0/samples/data/vtest.avi",
+    "source_sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+    "original_frame_range": [
+      0,
+      249
+    ],
+    "resize": [
+      640,
+      480
+    ],
+    "fps": 10,
+    "frames": 250,
+    "duration_s": 25,
+    "annotation": "qualitative visual review; no dense ground-truth identities",
+    "sha256": "f90d52fadc99678849fe90a3bc82d4fe566fe29567d8e12c1f496c57d3ecea87"
+  }
+]

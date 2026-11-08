@@ -1,0 +1,8 @@
+.venv/
+tmp/
+__pycache__/
+outputs/sessions/
+data/real/*.avi
+data/real/*.zip
+outputs/real_demo.avi
+outputs/gui_run/

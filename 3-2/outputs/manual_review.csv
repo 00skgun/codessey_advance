@@ -1,0 +1,31 @@
+video,condition,frame_start,frame_end,id_switches,tracking_failures,reviewer,review_basis,notes
+single.avi,single,30,75,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,76,121,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,122,167,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,168,213,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,214,259,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,260,305,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,306,351,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,352,397,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,398,443,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+single.avi,single,444,489,0,0,agent_visual_review,event_timelines.png,one stable ID throughout eligible frames
+overlap.avi,overlap,30,75,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,pink T1 to T2 and green T2 to T1; five post-overlap frames inspected; >=50% occlusion excluded
+overlap.avi,overlap,76,121,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 2; short missing run below ten frames
+overlap.avi,overlap,122,167,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 3; short missing run below ten frames
+overlap.avi,overlap,168,213,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 4; short missing run below ten frames
+overlap.avi,overlap,214,259,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 5; short missing run below ten frames
+overlap.avi,overlap,260,305,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 6; short missing run below ten frames
+overlap.avi,overlap,306,351,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 7; short missing run below ten frames
+overlap.avi,overlap,352,397,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 8; short missing run below ten frames
+overlap.avi,overlap,398,443,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 9; short missing run below ten frames
+overlap.avi,overlap,444,489,2,0,agent_visual_review,overlap_review.jpg + event_timelines.png,same swap visible in row 10; short missing run below ten frames
+stop.avi,stop,30,121,1,1,agent_visual_review,event_timelines.png,24-frame missing run at 76-99 then persistent new ID
+stop.avi,stop,122,213,1,1,agent_visual_review,event_timelines.png,long missing run then persistent new ID
+stop.avi,stop,214,305,1,1,agent_visual_review,event_timelines.png,long missing run then persistent new ID
+stop.avi,stop,306,397,1,1,agent_visual_review,event_timelines.png,long missing run then persistent new ID
+stop.avi,stop,398,489,1,1,agent_visual_review,event_timelines.png,long missing run then persistent new ID
+lighting.avi,lighting,30,121,1,1,agent_visual_review,event_timelines.png,21-frame missing run at 58-78 then persistent new ID
+lighting.avi,lighting,122,213,0,0,agent_visual_review,event_timelines.png,ID stable; background model retains prior bright-state history
+lighting.avi,lighting,214,305,0,0,agent_visual_review,event_timelines.png,ID stable; repeated controlled trial
+lighting.avi,lighting,306,397,0,0,agent_visual_review,event_timelines.png,ID stable; repeated controlled trial
+lighting.avi,lighting,398,489,0,0,agent_visual_review,event_timelines.png,ID stable; repeated controlled trial

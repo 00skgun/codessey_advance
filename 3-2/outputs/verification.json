@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "unit_tests": 26,
+  "test_log": "outputs/tests.log",
+  "evaluation_frames": 14000,
+  "evaluation_event_results": 210,
+  "manual_review_rows_cross_checked": 30,
+  "input_videos_fully_decoded": {
+    "data/synthetic/single.avi": 500,
+    "data/synthetic/overlap.avi": 500,
+    "data/synthetic/stop.avi": 500,
+    "data/synthetic/lighting.avi": 500,
+    "data/synthetic/target_demo.avi": 100,
+    "data/real/vtest_25s.avi": 250
+  },
+  "target_demo": {
+    "positive_frames": 80,
+    "positive_detected": 80,
+    "negative_frames": 20,
+    "false_positives": 0
+  },
+  "real_video_frames_processed": 250,
+  "gui": {
+    "playback_run": true,
+    "native_window_capture": "failed: foreground window did not report a process id; window absent at recovery",
+    "keyboard_controls": "mocked HighGUI branch tests passed",
+    "mouse_drag_end_to_end": "not verified",
+    "physical_webcam": "not verified"
+  },
+  "source_sha256": {
+    "app.py": "85d1e30ea1c06e3564247986dbd93a37e5588c4731ab4365c06e180daf984f3b",
+    "scripts/prepare_data.py": "48300cde6c62acbdf04a54b997b0eeef3d6a4ff56d286d7b68aceccf81656fe2",
+    "scripts/build_evidence.py": "588171e1908b56f8163985bd62a31f44250a6981844f30a7c87af3e3f86c3c94",
+    "scripts/verify_submission.py": "d772674cb99d685ec32f94db3d3c1e9b159b3e2026a0a95fa4152f433c139974"
+  }
+}

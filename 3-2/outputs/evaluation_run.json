@@ -1,0 +1,19 @@
+{
+  "python": "3.12.7",
+  "opencv": "4.13.0",
+  "numpy": "2.4.1",
+  "elapsed_s": 76.688,
+  "videos_processed": 28,
+  "frames_processed": 14000,
+  "event_results": 210,
+  "feature_conditions": 6,
+  "ground_truth": "generated synthetic geometry; not real-person identity labels",
+  "sha256": {
+    "tracker.py": "cbcd7ccd025856c2f36bb393674eb40396d2b6bbed03c509a706942e39fcdac2",
+    "vision.py": "f64ad9d559ceb42fe1d8f4b596b33962e922c0970a8fadfbcc8cda13e2d28218",
+    "features.py": "95e7de3dd23160a3327336ed7b2903731b2d634ce736e86bcd4c03ecfd5a8655",
+    "evaluation.py": "56f22a6ce2d2ea9acbf18e43507d72b38147a5b632c0bb2b99e50349a721770b",
+    "scripts/evaluate.py": "d8c9d4c02eacfc1abaf9026333b0363aeb4d26586caa08703222447a0d8e5dd7",
+    "data/manifest.json": "6c4eccb69ba18994910f845da9b9ee894b9f9ae93a0014e88a0e41489c83d123"
+  }
+}

@@ -33,3 +33,19 @@ CSV와 이미지 배열을 포함하므로 분석 재실행 시 원본 데이터
 ## 제출 저장소
 
 [00skgun/codessey_advance](https://github.com/00skgun/codessey_advance)
+
+## 3-2. 영상 속 움직이는 사람·물건 추적
+
+OpenCV MOG2 모션 검출, ID·궤적 추적, ORB 타깃 매칭을 구현했다. Hungarian·IoU·Kalman 비교, 침입 구역 알림, 3가지 배경 학습률 실험을 포함한다. 합성 통제 실험 14,000프레임·210개 이벤트 결과와 실제 보행자 영상 25초의 실행 증거를 구분해 기록했다.
+
+- [설치·실행·구성](3-2/README.md)
+- [한계 분석 보고서](3-2/docs/REPORT.md)
+- [조건별 정량 결과](3-2/outputs/tracking_summary.csv)
+- [검증 기록](3-2/outputs/verification.json)
+
+```powershell
+cd 3-2
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe app.py --source data/synthetic/target_demo.avi --target data/target.png
+```

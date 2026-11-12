@@ -1,0 +1,4 @@
+model,split,loss,accuracy
+scratch,Train,1.255446624755859,0.475
+scratch,Validation,1.6270531959533692,0.346
+scratch,Test,1.5542492084503174,0.346

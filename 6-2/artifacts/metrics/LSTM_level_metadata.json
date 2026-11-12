@@ -1,0 +1,19 @@
+{
+  "mode": "level",
+  "window": 20,
+  "best_epoch": 49,
+  "epochs_run": 50,
+  "seconds": 5.147617500013439,
+  "scaler_fit_end_exclusive": 1397,
+  "scaler_n_samples": 1397,
+  "scaler_mean": [
+    1189.2140014316392
+  ],
+  "scaler_scale": [
+    82.3668371655815
+  ],
+  "scaler_fit_last_date": "2023-08-07",
+  "selection": "minimum Validation MSE",
+  "stateful": false,
+  "test_used_for_selection": false
+}

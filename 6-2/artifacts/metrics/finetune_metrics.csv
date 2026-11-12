@@ -1,0 +1,4 @@
+model,split,loss,accuracy
+finetune,Train,0.0007542043924331,1.0
+finetune,Validation,1.0314780654907227,0.73
+finetune,Test,1.0498223253488541,0.707

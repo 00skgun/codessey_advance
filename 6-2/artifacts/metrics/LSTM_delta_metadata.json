@@ -1,0 +1,19 @@
+{
+  "mode": "delta",
+  "window": 20,
+  "best_epoch": 14,
+  "epochs_run": 24,
+  "seconds": 2.2241853999730665,
+  "scaler_fit_end_exclusive": 1397,
+  "scaler_n_samples": 1396,
+  "scaler_mean": [
+    0.17661174785100284
+  ],
+  "scaler_scale": [
+    6.430000293750148
+  ],
+  "scaler_fit_last_date": "2023-08-07",
+  "selection": "minimum Validation MSE",
+  "stateful": false,
+  "test_used_for_selection": false
+}

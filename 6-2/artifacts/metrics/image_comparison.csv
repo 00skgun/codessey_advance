@@ -1,0 +1,13 @@
+model,split,loss,accuracy
+scratch,Train,1.255446624755859,0.475
+scratch,Validation,1.6270531959533692,0.346
+scratch,Test,1.5542492084503174,0.346
+linear_probe,Train,0.142202033996582,0.97
+linear_probe,Validation,0.7604239578247071,0.714
+linear_probe,Test,0.7883327062129974,0.718
+finetune,Train,0.0007542043924331,1.0
+finetune,Validation,1.0314780654907227,0.73
+finetune,Test,1.049822325348854,0.707
+finetune_regularized,Train,0.0293262976594269,0.985
+finetune_regularized,Validation,0.7718977718353272,0.802
+finetune_regularized,Test,0.8687803206443787,0.745

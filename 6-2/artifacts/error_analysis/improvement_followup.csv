@@ -1,0 +1,41 @@
+﻿case_id,sample_id,failure_tag,true_class,predicted_class,prediction,correct,confidence
+1,official_train_02143,클래스 유사성,cat,dog,3,False,0.9746357
+2,official_train_02437,데이터 품질,bird,deer,2,False,0.76467985
+3,official_train_03555,배경/잡음,dog,bird,2,False,0.77418613
+4,official_train_03632,배경/잡음,bird,horse,0,True,0.9801554
+5,official_train_03795,클래스 유사성,dog,horse,3,True,0.65824926
+6,official_train_06840,클래스 유사성,dog,cat,3,True,0.630034
+7,official_train_07996,데이터 품질,deer,cat,1,False,0.9792183
+8,official_train_08228,모델 한계,deer,horse,2,True,0.9962346
+9,official_train_11057,배경/잡음,bird,dog,0,True,0.40080407
+10,official_train_11389,배경/잡음,deer,horse,2,True,0.95892537
+11,official_train_16263,데이터 품질,bird,dog,0,True,0.9606532
+12,official_train_16995,클래스 유사성,bird,cat,0,True,0.6074596
+13,official_train_17361,클래스 유사성,cat,dog,1,True,0.88307226
+14,official_train_18144,배경/잡음,dog,horse,4,False,0.9064195
+15,official_train_18877,데이터 품질,dog,cat,1,False,0.96102536
+16,official_train_21089,배경/잡음,bird,dog,3,False,0.5189767
+17,official_train_21315,배경/잡음,deer,cat,2,True,0.8878214
+18,official_train_22144,클래스 유사성,dog,horse,1,False,0.79263175
+19,official_train_23871,클래스 유사성,deer,horse,2,True,0.99123085
+20,official_train_24952,배경/잡음,dog,horse,4,False,0.9546836
+21,official_train_25794,클래스 유사성,cat,dog,3,False,0.9843678
+22,official_train_26040,클래스 유사성,horse,dog,4,True,0.93638563
+23,official_train_29007,배경/잡음,dog,bird,3,True,0.7008055
+24,official_train_30583,데이터 품질,bird,dog,0,True,0.5635591
+25,official_train_30986,배경/잡음,horse,cat,1,False,0.98719054
+26,official_train_32919,클래스 유사성,dog,cat,1,False,0.99934274
+27,official_train_33991,클래스 유사성,dog,deer,2,False,0.954676
+28,official_train_34496,데이터 품질,dog,bird,3,True,0.75241154
+29,official_train_34791,클래스 유사성,dog,horse,1,False,0.9746379
+30,official_train_35100,데이터 품질,deer,bird,1,False,0.5070394
+31,official_train_37813,배경/잡음,deer,cat,2,True,0.99773216
+32,official_train_39329,배경/잡음,bird,cat,1,False,0.4597359
+33,official_train_39983,배경/잡음,cat,dog,0,False,0.6633004
+34,official_train_39984,배경/잡음,deer,horse,2,True,0.98539716
+35,official_train_43253,배경/잡음,bird,deer,0,True,0.59784377
+36,official_train_43816,데이터 품질,deer,bird,2,True,0.6474837
+37,official_train_45638,배경/잡음,bird,deer,0,True,0.54687566
+38,official_train_45681,클래스 유사성,dog,deer,3,True,0.36326218
+39,official_train_48137,클래스 유사성,deer,cat,1,False,0.8439615
+40,official_train_49748,클래스 유사성,dog,cat,3,True,0.8235016

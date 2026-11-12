@@ -1,0 +1,23 @@
+{
+  "Train": {
+    "start_index": 0,
+    "end_index_exclusive": 1397,
+    "count": 1397,
+    "first_date": "2018-01-02",
+    "last_date": "2023-08-07"
+  },
+  "Validation": {
+    "start_index": 1397,
+    "end_index_exclusive": 1597,
+    "count": 200,
+    "first_date": "2023-08-08",
+    "last_date": "2024-05-23"
+  },
+  "Test": {
+    "start_index": 1597,
+    "end_index_exclusive": 1997,
+    "count": 400,
+    "first_date": "2024-05-24",
+    "last_date": "2025-12-31"
+  }
+}

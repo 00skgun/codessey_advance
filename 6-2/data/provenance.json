@@ -1,0 +1,25 @@
+{
+  "image_source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "image_manifest_sha256": "9a2d156f0e16fd830b2a1f0f251142e0600e9d757d32287e32830014e29c3440",
+  "classes": [
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "horse"
+  ],
+  "seed": 42,
+  "train_per_class": 40,
+  "series_source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS&cosd=2018-01-01&coed=2025-12-31",
+  "series_id": "DEXKOUS",
+  "unit": "KRW per USD",
+  "source_organization": "Board of Governors of the Federal Reserve System (US), via FRED",
+  "series_raw_sha256": "80eca618c11fbba46bbfda1a55bbfed535d12f1b292053e5cea19d6791d8a865",
+  "series_clean_sha256": "728fd39016e0a7158a33b80e98e187a954e9a3a0fec314c237811f5a224abc82",
+  "missing_rows_removed": 90,
+  "imputation": "none",
+  "observations": 1997,
+  "start": "2018-01-02",
+  "end": "2025-12-31",
+  "note": "Downloaded snapshot; revised historical data, not point-in-time vintage data."
+}

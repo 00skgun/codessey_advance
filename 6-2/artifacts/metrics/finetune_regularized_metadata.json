@@ -1,0 +1,19 @@
+{
+  "best_epoch": 6,
+  "epochs_run": 10,
+  "seconds": 279.73528610001085,
+  "trainable_parameters": 11179077,
+  "selection": "minimum Validation cross entropy",
+  "test_used_for_selection": false,
+  "input_size": [
+    3,
+    224,
+    224
+  ],
+  "normalization": "fixed ImageNet mean/std",
+  "train_augmentation": true,
+  "batchnorm_statistics_frozen": true,
+  "seed": 42,
+  "device": "cpu",
+  "start_from": "linear_probe"
+}

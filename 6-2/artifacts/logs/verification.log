@@ -1,0 +1,14 @@
+test_baselines_are_measured_before_neural_training (test_integrity.LeakageTests.test_baselines_are_measured_before_neural_training) ... ok
+test_future_values_cannot_change_past_features (test_integrity.LeakageTests.test_future_values_cannot_change_past_features) ... ok
+test_identical_test_dates_and_metrics (test_integrity.LeakageTests.test_identical_test_dates_and_metrics) ... ok
+test_image_metrics_match_saved_predictions (test_integrity.LeakageTests.test_image_metrics_match_saved_predictions) ... ok
+test_images_have_no_id_or_exact_pixel_overlap (test_integrity.LeakageTests.test_images_have_no_id_or_exact_pixel_overlap) ... ok
+test_probe_really_freezes_backbone_and_batchnorm (test_integrity.LeakageTests.test_probe_really_freezes_backbone_and_batchnorm) ... ok
+test_review_is_real_and_honestly_attributed (test_integrity.LeakageTests.test_review_is_real_and_honestly_attributed) ... ok
+test_scaler_fits_only_train (test_integrity.LeakageTests.test_scaler_fits_only_train) ... ok
+test_window_ends_before_target (test_integrity.LeakageTests.test_window_ends_before_target) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.270s
+
+OK

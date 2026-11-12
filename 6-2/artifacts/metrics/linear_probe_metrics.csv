@@ -1,0 +1,4 @@
+model,split,loss,accuracy
+linear_probe,Train,0.142202033996582,0.97
+linear_probe,Validation,0.7604239578247071,0.714
+linear_probe,Test,0.7883327062129974,0.718

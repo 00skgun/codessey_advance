@@ -1,5 +1,5 @@
 ﻿case_id,sample_id,failure_tag,true_class,predicted_class,prediction,correct,confidence
-1,official_train_02143,클래스 유사성,cat,dog,3,False,0.9746357
+1,official_train_02143,배경/잡음,cat,dog,3,False,0.9746357
 2,official_train_02437,데이터 품질,bird,deer,2,False,0.76467985
 3,official_train_03555,배경/잡음,dog,bird,2,False,0.77418613
 4,official_train_03632,배경/잡음,bird,horse,0,True,0.9801554

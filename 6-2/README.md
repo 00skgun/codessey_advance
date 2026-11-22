@@ -35,7 +35,7 @@
 
 ## 직접 확인이 필요한 부분
 
-과제 PDF는 오분류 이미지를 **사람이 직접 확인**하도록 요구합니다. 현재 [40건 오차 분석표](artifacts/error_analysis/error_analysis.csv)는 AI가 실제 이미지를 시각적으로 살펴 작성한 초안입니다. [검토 화면](artifacts/error_analysis/review.html)에서 원본 이미지와 태그를 확인하고 필요한 부분을 수정한 뒤, 검토자 이름을 입력해 검토한 CSV를 저장하세요. 실제로 확인한 행만 확인 완료로 표시해야 합니다.
+과제 PDF는 오분류 이미지를 **사람이 직접 확인**하도록 요구합니다. [40건 오차 분석표](artifacts/error_analysis/error_analysis.csv)는 AI가 실제 이미지를 살펴 초안을 작성한 뒤, 제출자가 [검토 화면](artifacts/error_analysis/review.html)에서 원본 이미지 40건을 모두 직접 확인하고 맞지 않는 태그를 수정한 결과입니다. 검토 여부와 검토자는 `human_reviewed`, `human_reviewer` 열에 기록되어 있습니다.
 
 내려받은 `error_analysis_reviewed.csv`를 `artifacts/error_analysis/error_analysis.csv`로 교체하고 `src.build_reports`를 실행하면 수정한 태그 통계와 검토 건수가 보고서에 반영됩니다. `src.annotate_errors`는 AI 초안으로 되돌리는 명령이므로 사람 검토 후에는 실행하지 마세요.
 

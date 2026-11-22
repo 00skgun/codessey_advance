@@ -8,7 +8,7 @@
 | 시계열 최소 2개 베이스라인 | Naive, SMA, EMA, lag 선형회귀 4개 | 실행 결과 제공 |
 | MAE/RMSE/MAPE와 개선율 | `baseline_comparison.md`, `baseline_improvement.csv` | 음수 개선율 포함 |
 | Train/Validation Loss와 편향·분산 진단 | `diagnosis.md`, 두 종류 loss 그래프 | 제공 |
-| 실패 원인 태깅 30건 이상 | `error_analysis.csv`, 실제 오분류 40건 | AI 초안 작성, 제출자 직접 검토 필요 |
+| 실패 원인 태깅 30건 이상 | `error_analysis.csv`, 실제 오분류 40건 | AI 초안 후 제출자 직접 검토 40/40건 완료 |
 | 필수 시각화 4종 | `artifacts/figures/`의 loss, prediction_vs_actual, baseline_comparison, error_gallery | 제공 |
 | 데이터 분할·누수 방지 근거 | `leakage.md`, `tests/test_integrity.py` | 구현 및 검증 |
 | 사전학습 입력 크기·정규화 설명 | `explain.md` 3번, `Images` | 제공 |

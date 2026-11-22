@@ -43,6 +43,17 @@ def main():
     series_metrics.to_csv(ARTIFACTS / 'metrics' / 'timeseries_comparison.csv', index=False)
     errors = pd.read_csv(ARTIFACTS / 'error_analysis' / 'error_analysis.csv')
     human_count = int(errors.human_reviewed.sum())
+    reviewers = ', '.join(sorted(errors.loc[errors.human_reviewed, 'human_reviewer'].dropna().astype(str).unique()))
+    if human_count == len(errors):
+        review_status = (f"AI가 실제 이미지를 보고 초안 태그를 작성했고, 제출자({reviewers})가 원본 이미지 "
+                         f"**{human_count}건 / {len(errors)}건**을 모두 직접 확인했습니다. 검토 중 맞지 않는 태그는 수정했으며, "
+                         "위 통계는 사람 검토를 마친 태그 기준입니다. 검토 기록은 [40건 분석표](../artifacts/error_analysis/error_analysis.csv)의 "
+                         "`human_reviewed`·`human_reviewer` 열과 [검토 화면](../artifacts/error_analysis/review.html)에서 확인할 수 있습니다.")
+    else:
+        review_status = (f"AI가 실제 이미지를 시각적으로 확인해 초안 태그를 작성했습니다. CSV에 기록된 사람 직접 검토는 "
+                         f"**{human_count}건 / {len(errors)}건**입니다. 기록이 없는 행은 `human_reviewed=False`이며 사람이 확인했다고 "
+                         "표시하지 않았습니다. [40건 분석표](../artifacts/error_analysis/error_analysis.csv)와 "
+                         "[검토 화면](../artifacts/error_analysis/review.html)을 확인한 뒤 검토자와 수정 의견을 남겨야 합니다.")
     stats = errors.failure_tag.value_counts().rename_axis('failure_tag').reset_index(name='count')
     stats['percentage'] = stats['count'] / len(errors) * 100
     stats.to_csv(ARTIFACTS / 'error_analysis' / 'tag_statistics.csv', index=False, encoding='utf-8-sig')
@@ -185,7 +196,7 @@ Linear Probing이 실제로 틀린 Validation 이미지 중 seed=42로 40개를 
 
 이미지의 작은 동물·복잡한 배경·낮은 해상도·비슷한 동물 형태를 보고 약한 crop, 밝기/대비 변형과 정규화를 적용했습니다. 32×32 원본을 224×224로 늘려도 잃어버린 세부 정보가 복원되지는 않습니다. 태그는 보이는 현상에 대한 가설이며 인과관계의 증명이나 라벨 오류 확정이 아닙니다. 무작위로 뽑은 40개 오분류 안의 비율이므로 전체 데이터의 원인 비율로 일반화할 수 없습니다.
 
-**검토 상태:** AI가 실제 이미지를 시각적으로 확인해 초안 태그를 작성했습니다. CSV에 기록된 사람 직접 검토는 **{human_count}건 / {len(errors)}건**입니다. 기록이 없는 행은 `human_reviewed=False`이며 사람이 확인했다고 표시하지 않았습니다. [40건 분석표](../artifacts/error_analysis/error_analysis.csv)와 [검토 화면](../artifacts/error_analysis/review.html)을 확인한 뒤 검토자와 수정 의견을 남겨야 합니다. 사람 직접 확인 조건이 충족되었는지는 이 기록과 실제 검토 여부를 기준으로 판단해야 합니다.
+**검토 상태:** {review_status}
 
 개선 모델은 이 40건 중 **{corrected}건**을 정답으로 바꿨습니다. [사례별 개선 전후](../artifacts/error_analysis/improvement_followup.csv)를 제공합니다. 원래 틀린 사례만 모은 부분집합이므로 이 수치를 전체 정확도 개선으로 해석하지 않습니다. 전체 Validation/Test 비교표를 함께 확인해야 합니다.
 

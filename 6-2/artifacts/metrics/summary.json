@@ -4,5 +4,5 @@
   "regularized_vs_initial_finetune_accuracy_pp": 3.8000000000000034,
   "delta_vs_level_lstm_mae_improvement_pct": 52.40285199068213,
   "review_cases": 40,
-  "human_confirmed_cases": 0
+  "human_confirmed_cases": 40
 }

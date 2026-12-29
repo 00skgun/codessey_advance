@@ -1,0 +1,3 @@
+# Python 3.12.7 on Windows
+numpy==2.4.1
+opencv-python==4.13.0.90

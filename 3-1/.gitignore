@@ -1,0 +1,6 @@
+/scans/
+/outputs/*_bundle.zip
+/.venv/
+/tmp/
+__pycache__/
+*.local.html

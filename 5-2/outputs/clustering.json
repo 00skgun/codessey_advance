@@ -1,0 +1,13 @@
+{
+  "source": "dde3ff74f43d2cba5a5f2b11a219292eae187dac3673f2cbc2753bfb95c5f4b8",
+  "assignments": "3d0960d444c4fb0331c84605c1fea8490bab62e027fbeb4d9460b6101bc2fb59",
+  "k": 2,
+  "features": [
+    "age",
+    "annual_income",
+    "spending_score",
+    "debt_ratio",
+    "credit_card_count",
+    "overdue_count_6m"
+  ]
+}

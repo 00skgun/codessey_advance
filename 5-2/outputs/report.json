@@ -1,0 +1,94 @@
+{
+  "n": 2000,
+  "base": 0.4995831336565412,
+  "max_error": 8.576472865229334e-15,
+  "auc": 0.9393323863636364,
+  "rate": 0.1201,
+  "model": {
+    "n_estimators": 120,
+    "max_depth": 10,
+    "min_samples_leaf": 2
+  },
+  "a5_1_files": {
+    "finance_data.csv": "dde3ff74f43d2cba5a5f2b11a219292eae187dac3673f2cbc2753bfb95c5f4b8",
+    "split.npz": "51d2f3e45a66cdc6b77c8ad2ca2eb27893b07bacbdadb87f64e67021a6b22cab",
+    "test_predictions.csv": "bd78c0eb4718f3b95bcadaefaad6475313eaee8d7c22ab71f9736bd9e03866eb",
+    "forest.pkl": "474d8544a3bdacd8ce7d7996b195accbe61f60640b283c82184ba0efc69faeb2"
+  },
+  "prediction_max_difference": 0.0,
+  "same_labels": 2000,
+  "importance": {
+    "annual_income": 0.23937371755715703,
+    "overdue_count_6m": 0.14746617674303736,
+    "debt_ratio": 0.11854772133990425,
+    "spending_score": 0.017654833792238804,
+    "age": 0.015930635957114973,
+    "credit_card_count": 0.00904929131129626
+  },
+  "directions": {
+    "annual_income": [
+      0.17061121625757641,
+      -0.3729911751239836
+    ],
+    "overdue_count_6m": [
+      -0.17901988683719663,
+      0.09925207936675967
+    ],
+    "debt_ratio": [
+      -0.18774580084339315,
+      0.10316934958551158
+    ]
+  },
+  "cases": {
+    "approve": {
+      "row": 6466,
+      "cluster": 1,
+      "probability": 0.10475270512205315,
+      "features": {
+        "age": 29.0,
+        "annual_income": 3467.0,
+        "spending_score": 61.0,
+        "debt_ratio": 0.75,
+        "credit_card_count": 7.0,
+        "overdue_count_6m": 0.0
+      },
+      "ridge": 329.1423670409856,
+      "rule_points": 2,
+      "logistic": 0.4069443722689626,
+      "actual": 1,
+      "contributions": {
+        "age": -0.01198009187724095,
+        "annual_income": -0.09459589146434065,
+        "spending_score": -0.004427029987084173,
+        "debt_ratio": 0.03700827044677551,
+        "credit_card_count": -0.006794641091481923,
+        "overdue_count_6m": -0.31404104456112036
+      }
+    },
+    "reject": {
+      "row": 8391,
+      "cluster": 0,
+      "probability": 0.8296509076095334,
+      "features": {
+        "age": 22.0,
+        "annual_income": 3396.0,
+        "spending_score": 62.0,
+        "debt_ratio": 0.75,
+        "credit_card_count": 8.0,
+        "overdue_count_6m": 1.0
+      },
+      "ridge": 277.1639367329094,
+      "rule_points": 3,
+      "logistic": 0.9045194963780085,
+      "actual": 1,
+      "contributions": {
+        "age": -0.03157204821954268,
+        "annual_income": 0.11906102967118726,
+        "spending_score": 0.0009377850571543917,
+        "debt_ratio": 0.09596322828935683,
+        "credit_card_count": -0.005871489085877667,
+        "overdue_count_6m": 0.15154926824070986
+      }
+    }
+  }
+}

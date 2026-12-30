@@ -1,0 +1,18 @@
+central difference eps=1e-5 | max relative L2 per input
+add                    1.4121e-11   2 inputs
+sub                    5.3120e-12   2 inputs
+mul                    1.4035e-11   2 inputs
+div                    7.8791e-11   2 inputs
+shared                 7.0864e-11   2 inputs
+matmul (2, 3)(3, 4)    1.4108e-11   2 inputs
+matmul (3,)(3,)        1.9268e-12   2 inputs
+matmul (3,)(2, 3, 4)   8.7885e-12   2 inputs
+matmul (1, 2, 3)(4, 3, 2) 1.4601e-11   2 inputs
+matmul (2, 3)(3,)      3.2746e-12   2 inputs
+Linear x,w,b           5.5158e-12   3 inputs
+ReLU                   2.1296e-12   1 inputs
+Sigmoid                1.3993e-11   1 inputs
+Softmax                2.7396e-11   1 inputs
+cross_entropy          6.2076e-12   1 inputs
+full network           4.0905e-11   3 inputs
+PASS  SGD / Adam / zero_grad

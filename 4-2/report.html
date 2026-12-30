@@ -1,0 +1,752 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A4-2 · 감성 분석 | Codyssey</title><style>*{box-sizing:border-box}
+:root{--ink:#112f40;--sub:#496276;--light:#f2f6f7;--edge:#d9e3e6;--teal:#006e68;--bright:#95edce;--paper:white;--accent:#cb4b24;scroll-padding-top:96px}
+body{margin:0;font:16px/1.85 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);background:#f6f8f8;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button,select,input[type=text]{background:white;border:1px solid #a9c2c7;border-radius:9px;padding:7px 15px}
+button:hover,button:focus-visible{color:var(--teal);background:#eff9f7}
+:focus-visible{outline:3px solid #eb9057;outline-offset:3px}
+.wrap{max-width:1220px;padding:0 36px;margin:auto}
+.mast{background:var(--ink);color:white;border-top:5px solid #6ae5c6;overflow:hidden}
+.hero{min-height:260px;display:flex;justify-content:space-between;align-items:center;position:relative;padding:38px 0;gap:20px}
+.hero div{position:relative;z-index:1}
+.hero svg{width:min(36%,420px);flex-shrink:0}
+.hero h1{font-size:clamp(34px,4.1vw,58px);letter-spacing:-.06em;line-height:1.18;margin:15px 0 18px}
+.hero p{color:#d7e8eb;margin:0;font-size:16px;line-height:1.8}
+.tag{font:700 12px/1.4 Consolas,monospace;letter-spacing:.14em;color:var(--bright)}
+.top{background:white;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--edge)}
+.nav{display:flex;align-items:center;gap:4px;min-height:66px}
+.nav a{white-space:nowrap;text-decoration:none;font-size:14px;padding:18px 15px;color:var(--sub);font-weight:bold;border-bottom:3px solid transparent}
+.nav a:first-child{padding-left:0}
+.nav a.current,.nav a:hover{color:var(--teal);border-color:var(--teal)}
+.nav b{font:700 14px Consolas,monospace;margin-right:7px}
+.nav button{margin-left:auto;font-size:13px;white-space:nowrap;font-weight:bold}
+article{padding-top:66px;display:grid;grid-template-columns:222px minmax(0,1fr);column-gap:36px;align-items:start;border-bottom:1px solid #cddadd}
+aside{position:sticky;top:98px;padding:0 0 25px}
+aside strong{display:block;font:bold 36px/1.3 Consolas,monospace;letter-spacing:-.06em;color:var(--teal)}
+aside p{font-size:15px;line-height:1.65;color:var(--sub);margin:7px 0 20px}
+aside a{display:block;color:var(--sub);font-size:13px;line-height:1.55;margin-bottom:12px;text-decoration:none;padding:0 0 0 12px;border-left:2px solid #cfdadd}
+aside a:hover{color:var(--teal);border-color:var(--teal)}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.055em;line-height:1.35;margin:0 0 16px}
+h3{font-size:23px;line-height:1.45;letter-spacing:-.045em;margin:42px 0 14px}
+section{min-width:0;padding-bottom:55px}
+section>p:first-of-type{color:var(--sub);font-size:18px;margin:0 0 25px}
+p{margin:0 0 17px}
+strong{color:#10394d}
+ul{padding-left:23px}
+li{margin-bottom:10px}
+code,pre,.num{font: .91em/1.65 "Cascadia Mono",Consolas,monospace;word-break:break-word}
+code{background:#e6eef1;color:#17465b;border-radius:5px;padding:2px 5px}
+pre{background:#122f40;color:#e6f7ff;padding:20px 24px;border-radius:12px;overflow:auto;letter-spacing:0;white-space:pre;tab-size:4;font-size:14px}
+pre code{font:inherit;color:inherit;padding:0;background:none}
+.tablewrap{overflow:auto;margin:20px 0 25px;border:1px solid var(--edge);border-radius:12px;background:white}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--edge)}
+th{background:#e9f1f2;color:#22495b;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--teal);font-weight:bold;white-space:nowrap}
+tbody tr:hover{background:#f6fbfa}
+figure{border:1px solid var(--edge);background:white;text-align:center;border-radius:15px;overflow:hidden;margin:22px 0}
+figcaption{border-top:1px solid #e5edef;font-size:14px;padding:12px 20px;color:var(--sub);line-height:1.6}
+figure button{width:100%;padding:12px;cursor:zoom-in;border:0;border-radius:0;display:block}
+figure button:hover{background:#f7fcfc}
+img{display:block;width:100%;height:auto;max-height:465px;object-fit:contain}
+details{border:1px solid var(--edge);border-radius:11px;background:white;margin:9px 0;min-width:0}
+summary{padding:12px 18px;font-size:14px;font-weight:bold;color:var(--teal)}
+details pre{margin:0;border-radius:0 0 11px 11px;max-height:530px}
+.lab{padding:24px 28px;border-radius:18px;background:#fff;border:1px solid #d3e4e3;box-shadow:0 7px 22px #1a526307;margin:26px 0 34px}
+.lab .tag{color:var(--teal)}
+.lab h3{margin:6px 0 18px;font-size:21px}
+.lab p{font-size:14px;color:var(--sub);margin:10px 0 0}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+label{font-size:15px;font-weight:600}
+input[type=range]{width:min(260px,100%);accent-color:var(--teal);vertical-align:middle}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;vertical-align:middle}
+input[type=text]{flex:1;min-width:0;width:100%}
+.controls button{background:var(--teal);border-color:var(--teal);font-weight:bold;color:white}
+.output{margin:18px 0 0;background:#eff8f5;border-radius:12px;padding:16px 18px;font-variant-numeric:tabular-nums}
+.output strong{color:var(--teal);font-size:19px}
+.output p{margin-top:3px}
+.entry{display:grid;grid-template-columns:60px 75px 1fr;gap:10px;font-size:14px;line-height:1.55;padding:9px 0;border-bottom:1px solid #d2e7df;word-break:normal}
+.entry:last-child{border:0}
+.entry b,.bar b{color:var(--teal)}
+.bar{display:grid;grid-template-columns:68px 1fr 70px;align-items:center;gap:12px;font-size:14px;margin:7px 0}
+.bar i{display:block;min-width:2px;height:12px;border-radius:4px;background:#008979}
+.bar:first-child i{background:#617b91}
+.bar:nth-child(2) i{background:#cf633a}
+.bar b{text-align:right}
+#slope{display:block;width:100%;height:105px;background:linear-gradient(transparent 49%,#adc8c3 50%,transparent 51%);margin:10px 0}
+dialog{border:none;border-radius:16px;width:min(96vw,1320px);padding:16px}
+dialog::backdrop{background:#0c2638cc}
+dialog button{float:right}
+dialog img{max-height:78vh;clear:both}
+footer{padding:30px 0 50px;font-size:14px;color:var(--sub)}
+footer a{float:right}
+@media(max-width:1040px){.nav{overflow-x:auto}.nav a{padding:16px 10px}article{grid-template-columns:175px minmax(0,1fr);column-gap:22px}.wrap{padding:0 24px}}
+@media(max-width:800px){.hero{min-height:200px}.hero svg{display:none}article{display:block;padding-top:36px}aside{position:static;padding:0 0 10px}aside strong{font-size:20px}aside a,aside p{display:none}.wrap{padding:0 18px}.lab{padding:18px}.nav{min-height:54px}.nav a{font-size:13px;padding:14px 9px}body{font-size:15px}section>p:first-of-type{font-size:16px}h3{font-size:20px}th,td{padding:10px}td:last-child{min-width:150px}.entry{grid-template-columns:54px 1fr}.entry span:last-child{grid-column:1/-1}.controls select{max-width:100%}pre{padding:16px;font-size:13px}section{padding-bottom:34px}}
+@media print{body{font-size:10pt;background:#fff}.hero{min-height:0;padding:0}.hero h1{font-size:24pt}.mast,.hero p,.tag{color:black;background:white}.hero svg,.top,aside a,.controls,details,footer,.lab,.tag{display:none}.wrap{padding:0}article{display:block;break-before:page;padding-top:15px}article:first-child{break-before:auto}aside{position:static;padding:0}aside strong{font-size:18px}aside p{display:none}h3,h2{break-after:avoid}pre{white-space:pre-wrap;color:black;background:#eee}figure,table,tr,pre{break-inside:avoid}img{max-height:360px}table{font-size:9pt}.tablewrap{overflow:visible}th,td{padding:6px}h3{margin-top:20px}}
+</style></head>
+    <body id="home"><header class="mast"><div class="wrap"><div class="hero"><div><span class="tag">CODYSSEY &nbsp; / &nbsp; AI ADVANCED</span><h1>A4-2 · 감성 분석</h1><p>정보 추출과 감성 분석</p></div><svg viewBox="0 0 390 210" aria-hidden="true"><ellipse cx="193" cy="100" rx="22" ry="10" fill="none" stroke="#82c5cc" opacity="0.925" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="44" ry="20" fill="none" stroke="#82c5cc" opacity="0.85" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="66" ry="30" fill="none" stroke="#82c5cc" opacity="0.775" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="88" ry="40" fill="none" stroke="#82c5cc" opacity="0.7" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="110" ry="50" fill="none" stroke="#82c5cc" opacity="0.625" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="132" ry="60" fill="none" stroke="#82c5cc" opacity="0.55" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="154" ry="70" fill="none" stroke="#82c5cc" opacity="0.475" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="176" ry="80" fill="none" stroke="#82c5cc" opacity="0.4" transform="rotate(-20 193 100)"/><polyline points="348,32 280,144 282,42 224,147 224,64 194,128 204,79 193,100" fill="none" stroke="#97efd3" stroke-width="2.3"/><circle cx="348" cy="32" r="4" fill="#94edcc"/><circle cx="280" cy="144" r="4" fill="#94edcc"/><circle cx="282" cy="42" r="4" fill="#94edcc"/><circle cx="224" cy="147" r="4" fill="#94edcc"/><circle cx="224" cy="64" r="4" fill="#94edcc"/><circle cx="194" cy="128" r="4" fill="#94edcc"/><circle cx="204" cy="79" r="4" fill="#94edcc"/><circle cx="193" cy="100" r="7" fill="#ffb587"/></svg></div></div></header>
+    <div class="top"><nav class="wrap nav" aria-label="문제 선택"><a href="#a4-2"><b>A4-2</b>감성 분석</a><button id="print">인쇄</button></nav></div>
+    <main class="wrap"><article id="a4-2"><aside><strong>A4-2</strong><p>“정말 좋지 않다”를 사전만으로 판별할 수 있을까?</p><a href="#part-4-2-0">실행 방법</a><a href="#part-4-2-1">01 · 다섯 종류의 정보를 같은 형식으로 맞추기</a><a href="#part-4-2-2">02 · 감성 단어의 점수를 뒤집고 키우기</a><a href="#part-4-2-3">03 · 같은 문장에 규칙을 켜고 끄기</a><a href="#part-4-2-4">04 · 남은 오답 17건</a><a href="#source-4-2">파이썬 코드</a></aside>
+    <section><h2>정보 추출과 감성 분석</h2>
+<p>한 문장에서 연락처·날짜·금액·주소를 추출하고, 표현의 강도와 부정을 반영해 긍정·부정 점수를 계산한다. 두 과정은 분리해 한쪽의 실패가 다른 쪽의 입력을 바꾸지 않도록 했다.</p><div class="lab"><span class="tag">실험해 보기   /   A4-2</span><h3>단어 하나에 부정과 강조 더하기</h3><div class="controls"><select aria-label="부정 횟수" id="neg"><option value="0">부정 없음</option><option selected="" value="1">부정 한 번</option><option value="2">이중부정</option></select><label><input checked="" id="boost" type="checkbox"/> 강조어 ‘정말’ 추가</label></div><div class="output"><strong id="sentence"></strong><p id="calc"></p></div></div>
+<h3 id="part-4-2-0">실행 방법</h3>
+<p>Python 3.10 이상에서 표준 라이브러리만 사용한다.</p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+python main.py --text "2024년 1월 15일에 1억 2천만원. 이 식당은 정말 맛있지 않았어요"
+python evaluate.py
+</code></pre>
+<p>위 예시에서는 <code>2024-01-15</code>와 120000000원, 감성 점수 −3이 나온다. <code>main.py</code>는 어떤 어휘와 규칙이 점수에 기여했는지도 출력한다.</p>
+<h3 id="part-4-2-1">01 · 다섯 종류의 정보를 같은 형식으로 맞추기</h3>
+<p><code>extract.py</code>에서 정규표현식으로 후보를 찾은 뒤 값을 변환한다. URL을 먼저 처리해 경로 속 숫자가 날짜로 다시 검출되는 것을 막았다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>인식 범위</th>
+<th>정규화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이메일</td>
+<td>점, + 태그, 여러 단계의 도메인</td>
+<td>로컬 부분을 보존하고 도메인만 소문자로</td>
+</tr>
+<tr>
+<td>전화</td>
+<td>02, 지역번호, 01x와 070</td>
+<td>공백·점·붙여쓰기를 하이픈으로 통일</td>
+</tr>
+<tr>
+<td>날짜</td>
+<td>연월일, 슬래시, 하이픈, 점</td>
+<td>실제 달력을 확인해 YYYY-MM-DD로 변환</td>
+</tr>
+<tr>
+<td>금액</td>
+<td>쉼표, 억·만·천·백·십, 달러 정수</td>
+<td>1억 + 2천×1만 = 120000000, 통화는 KRW 또는 USD로 보존</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>http, https, www</td>
+<td>호스트를 소문자로 만들고 경로와 쿼리는 보존</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>data/entities.txt</code>의 가상 예문은 종류별 12개씩 총 60개다. 종류마다 정답이 있는 11개와 검출하면 안 되는 1개가 있다. 각 문장에서 모든 추출기를 실행해 종류와 표준화한 값이 모두 같아야 정답으로 센다. 중복과 다른 종류에서 잘못 잡은 값도 계산한다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>TP / FP / FN</th>
+<th style="text-align: right;">정밀도</th>
+<th style="text-align: right;">재현율</th>
+<th>놓친 사례와 원인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이메일</td>
+<td>10 / 0 / 1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">90.91%</td>
+<td>11번의 [at]은 실제 @ 기호가 없다.</td>
+</tr>
+<tr>
+<td>전화</td>
+<td>10 / 0 / 1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">90.91%</td>
+<td>23번의 +82 표기는 국내용 0으로 시작하지 않는다.</td>
+</tr>
+<tr>
+<td>날짜</td>
+<td>10 / 0 / 1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">90.91%</td>
+<td>35번의 영문 Jan과 일·월·년 순서를 지원하지 않는다.</td>
+</tr>
+<tr>
+<td>금액</td>
+<td>10 / 0 / 1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">90.91%</td>
+<td>47번의 원화 기호 ₩가 앞에 오고 뒤에 ‘원’이 없다.</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>10 / 0 / 1</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">90.91%</td>
+<td>59번은 FTP 프로토콜을 사용한다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>정밀도는 TP/(TP+FP), 재현율은 TP/(TP+FN)이다. 모든 패턴에서 수치가 같은 이유는 지원 범위 밖의 사례를 한 건씩 포함해 설계했기 때문이다. 기록은 <code>outputs/entity_errors.csv</code>에 있다.</p>
+<h3 id="part-4-2-2">02 · 감성 단어의 점수를 뒤집고 키우기</h3>
+<p><code>lexicon.txt</code>에 직접 구성한 273개 어휘 중 50개는 칼배송·오배송 같은 쇼핑 용어다. <code>sentiment.py</code>에서 한글 어절과 구두점을 분리하고, 가장 긴 어간과 허용된 어미를 찾아 기본형에 연결한다. 일치하는 단어가 없으면 점수에 더하지 않는다.</p>
+<ul>
+<li><strong>부정</strong>  앞의 안·못과 뒤의 않다·아니다·없다 등을 감지한다. 부정이 홀수 번이면 부호가 뒤집힌다.</li>
+<li><strong>강조</strong>  바로 앞의 매우·정말 등은 1.5배, 엄청·완전 등은 2배로 반영한다.</li>
+<li><strong>이중부정</strong>  ‘좋지 않은 것은 아니다’에서 두 번의 부정을 감지해 +2를 유지한다.</li>
+<li><strong>판정</strong>  합이 양수면 긍정, 음수면 부정이다. 0은 중립으로 남겨 판정을 보류한다.</li>
+</ul>
+<h3 id="part-4-2-3">03 · 같은 문장에 규칙을 켜고 끄기</h3>
+<p>직접 작성한 <code>data/sentiment.txt</code>의 긍정 60개와 부정 60개에 같은 사전을 사용했다. 중립 예측은 정확도에서 오답이고, 실제 클래스의 F1 계산에서는 미탐이다. Macro F1은 정답 두 클래스의 F1을 평균했다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th style="text-align: right;">정답</th>
+<th style="text-align: right;">정확도</th>
+<th style="text-align: right;">긍정 F1</th>
+<th style="text-align: right;">부정 F1</th>
+<th style="text-align: right;">Macro F1</th>
+<th style="text-align: right;">중립</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사전 합산</td>
+<td style="text-align: right;">72/120</td>
+<td style="text-align: right;">60.00%</td>
+<td style="text-align: right;">0.6667</td>
+<td style="text-align: right;">0.6422</td>
+<td style="text-align: right;">0.6544</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>부정·강조 반영</td>
+<td style="text-align: right;">103/120</td>
+<td style="text-align: right;">85.83%</td>
+<td style="text-align: right;">0.9286</td>
+<td style="text-align: right;">0.9027</td>
+<td style="text-align: right;">0.9156</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table></div>
+<p>예를 들어 ‘정말 맛있지 않았어요’는 +2에서 −3으로 바뀐다. ‘값은 비싸다 그래도 정말 좋다’에서는 −2와 +3이 더해져 +1이다. 규칙을 점검하려고 만든 표본이라 실제 쇼핑몰의 일반화 성능은 따로 측정해야 한다.</p>
+<h3 id="part-4-2-4">04 · 남은 오답 17건</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>정답 → 예측</th>
+<th>놓친 단서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>53</td>
+<td>긍정 → 중립</td>
+<td>‘왜 이제 샀을까’라는 뒤늦은 만족을 단어 하나로 표현하지 않았다.</td>
+</tr>
+<tr>
+<td>54</td>
+<td>긍정 → 중립</td>
+<td>두 개를 더 산다는 행동을 재구매와 연결하지 못했다.</td>
+</tr>
+<tr>
+<td>55</td>
+<td>긍정 → 부정</td>
+<td>공간을 적게 쓰는 장점에서 ‘적다’만 −2로 반영했다.</td>
+</tr>
+<tr>
+<td>56</td>
+<td>긍정 → 중립</td>
+<td>‘물건이네요’가 칭찬으로 쓰인 경우다.</td>
+</tr>
+<tr>
+<td>57</td>
+<td>긍정 → 중립</td>
+<td>매일 손이 간다는 사용 빈도의 의미를 읽지 못했다.</td>
+</tr>
+<tr>
+<td>58</td>
+<td>긍정 → 중립</td>
+<td>앞으로도 구매하겠다는 의도가 사전에 없다.</td>
+</tr>
+<tr>
+<td>59</td>
+<td>긍정 → 중립</td>
+<td>‘돈값 한다’라는 구 단위 평가를 인식하지 못했다.</td>
+</tr>
+<tr>
+<td>60</td>
+<td>긍정 → 부정</td>
+<td>포장 불량은 검출했지만 내용물이 멀쩡하다는 결론은 빠졌다.</td>
+</tr>
+<tr>
+<td>109</td>
+<td>부정 → 중립</td>
+<td>완성도의 +2가 추천하지 못한다는 −2와 상쇄됐다.</td>
+</tr>
+<tr>
+<td>113</td>
+<td>부정 → 중립</td>
+<td>배송에 보름이 걸린다는 불만을 추론하지 못했다.</td>
+</tr>
+<tr>
+<td>114</td>
+<td>부정 → 중립</td>
+<td>‘안’ 뒤에 감성어 대신 구매 동사가 왔다.</td>
+</tr>
+<tr>
+<td>115</td>
+<td>부정 → 중립</td>
+<td>전원이 나갔다는 증상을 고장에 연결하지 못했다.</td>
+</tr>
+<tr>
+<td>116</td>
+<td>부정 → 중립</td>
+<td>돈을 뿌렸다는 비유에 직접적인 평가 단어가 없다.</td>
+</tr>
+<tr>
+<td>117</td>
+<td>부정 → 중립</td>
+<td>사진과 다르다는 뜻의 ‘딴판’이 사전에 없다.</td>
+</tr>
+<tr>
+<td>118</td>
+<td>부정 → 중립</td>
+<td>연락 요청에 담긴 응대 지연을 판단하지 못했다.</td>
+</tr>
+<tr>
+<td>119</td>
+<td>부정 → 중립</td>
+<td>‘친절하긴’의 활용과 한 달 걸린 환불의 의미가 모두 빠졌다.</td>
+</tr>
+<tr>
+<td>120</td>
+<td>부정 → 중립</td>
+<td>새 제품인지 묻는 의문문의 불만을 놓쳤다.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>outputs/predictions.csv</code>에 모든 문장의 점수와 적중 어휘, <code>outputs/metrics.json</code>에 합산 수치를 저장했다. 개선하려면 별도 검증 문장을 확보하고, 자주 쓰는 구와 활용형부터 보완한 뒤 과검출도 같이 확인해야 한다.</p><h3 id="source-4-2">파이썬 코드</h3><details><summary>evaluate.py</summary><pre><code>&quot;&quot;&quot;정규화된 값의 다중집합으로 평가한다. 무응답도 오답으로 센다.&quot;&quot;&quot;
+
+from collections import Counter
+from pathlib import Path
+import csv
+import json
+from extract import extract
+from sentiment import analyze, LEX, DOMAIN
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / &quot;outputs&quot;
+OUT.mkdir(exist_ok=True)
+
+
+def data(stem):
+    return [
+        line.split(&quot;|&quot;)
+        for line in (ROOT / &quot;data&quot; / f&quot;{stem}.txt&quot;).read_text(encoding=&quot;utf8&quot;).splitlines()
+    ]
+
+
+def flatten(entities):
+    return Counter(
+        (kind, val[&quot;currency&quot;] + str(val[&quot;amount&quot;]) if kind == &quot;money&quot; else val)
+        for kind, values in entities.items()
+        for val in values
+    )
+
+
+def entities():
+    cases = data(&quot;entities&quot;)
+    counts = {k: Counter() for k in extract(&quot;&quot;)}
+    failures = []
+    for i, (kind, text, expected) in enumerate(cases, 1):
+        gold = Counter() if expected == &quot;-&quot; else Counter([(kind, expected)])
+        found = flatten(extract(text))
+        for label, diff in [(&quot;tp&quot;, gold &amp; found), (&quot;fp&quot;, found - gold), (&quot;fn&quot;, gold - found)]:
+            for (name, _), n in diff.items():
+                counts[name][label] += n
+        if gold != found:
+            failures.append([i, kind, text, expected, str(list(found))])
+    with (OUT / &quot;entity_errors.csv&quot;).open(&quot;w&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        csv.writer(f).writerows([[&quot;id&quot;, &quot;type&quot;, &quot;text&quot;, &quot;expected&quot;, &quot;found&quot;], *failures])
+    result = {}
+    for kind, ct in counts.items():
+        tp, fp, fn = ct[&quot;tp&quot;], ct[&quot;fp&quot;], ct[&quot;fn&quot;]
+        result[kind] = dict(
+            tp=tp, fp=fp, fn=fn, precision=tp / max(1, tp + fp), recall=tp / max(1, tp + fn)
+        )
+        assert tp + fn &gt;= 10
+    print(failures)
+    return result
+
+
+def feelings():
+    cases = data(&quot;sentiment&quot;)
+    rows = [(i, g, t, analyze(t, False), analyze(t)) for i, (g, t) in enumerate(cases, 1)]
+    result = {}
+    for key, ix in [(&quot;baseline&quot;, 3), (&quot;rules&quot;, 4)]:
+        valid = sum(r[1] == r[ix][&quot;label&quot;] for r in rows)
+        scores = {}
+        for cls in [&quot;긍정&quot;, &quot;부정&quot;]:
+            tp = sum(r[1] == cls and r[ix][&quot;label&quot;] == cls for r in rows)
+            fp = sum(r[1] != cls and r[ix][&quot;label&quot;] == cls for r in rows)
+            fn = sum(r[1] == cls and r[ix][&quot;label&quot;] != cls for r in rows)
+            scores[cls] = 2 * tp / max(1, 2 * tp + fp + fn)
+        result[key] = dict(
+            n=len(rows),
+            correct=valid,
+            accuracy=valid / len(rows),
+            f1=scores,
+            macro_f1=sum(scores.values()) / 2,
+            neutral=sum(r[ix][&quot;label&quot;] == &quot;중립&quot; for r in rows),
+        )
+    with (OUT / &quot;predictions.csv&quot;).open(&quot;w&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        writer = csv.writer(f)
+        writer.writerow([&quot;id&quot;, &quot;text&quot;, &quot;gold&quot;, &quot;baseline&quot;, &quot;rules&quot;, &quot;score&quot;, &quot;hits&quot;])
+        for i, g, t, b, a in rows:
+            writer.writerow([i, t, g, b[&quot;label&quot;], a[&quot;label&quot;], a[&quot;score&quot;], str(a[&quot;hits&quot;])])
+            if g != a[&quot;label&quot;]:
+                print(i, t, g, a[&quot;label&quot;], a[&quot;score&quot;])
+    return result
+
+
+if __name__ == &quot;__main__&quot;:
+    assert len(LEX) &gt;= 200 and len(DOMAIN) &gt;= 30
+    assert analyze(&quot;좋지 않다&quot;)[&quot;score&quot;] == -2
+    assert analyze(&quot;안 좋지 않다&quot;)[&quot;score&quot;] == 2
+    assert analyze(&quot;좋지 않은 것은 아니다&quot;)[&quot;score&quot;] == 2
+    assert analyze(&quot;정말 맛있지 않았어요&quot;)[&quot;score&quot;] == -3
+    assert analyze(&quot;매우 좋다&quot;)[&quot;score&quot;] == 3
+    assert extract(&quot;2024년 1월 15일에 1억 2천만원, $100&quot;)[&quot;money&quot;] == [
+        dict(currency=&quot;KRW&quot;, amount=120000000),
+        dict(currency=&quot;USD&quot;, amount=100),
+    ]
+    report = dict(words=len(LEX), domain=len(DOMAIN), entities=entities(), sentiment=feelings())
+    log = json.dumps(report, ensure_ascii=False, indent=2)
+    print(log)
+    (OUT / &quot;metrics.json&quot;).write_text(log, encoding=&quot;utf8&quot;)
+</code></pre></details><details><summary>extract.py</summary><pre><code>&quot;&quot;&quot;한국어 문장에서 문자열을 찾고 의미가 같은 표기를 통일한다.&quot;&quot;&quot;
+
+from datetime import date
+import re
+from urllib.parse import urlsplit, urlunsplit
+
+# 로컬의 점·더하기와 여러 단계의 영문 도메인을 허용한다.
+EMAIL = re.compile(
+    r&quot;(?&lt;![\w.+-])([a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})(?![a-zA-Z0-9_-])&quot;
+)
+# 02, 01x, 지역번호와 070을 3~4자리 국번 및 4자리 끝 번호와 결합한다.
+PHONE = re.compile(r&quot;(?&lt;!\d)(02|01[016789]|0[3-6][1-5]|070)[. -]?(\d{3,4})[. -]?(\d{4})(?!\d)&quot;)
+# 연월일 표기 또는 같은 구분자가 반복되는 네 자리 연도 양력 날짜만 허용한다.
+DATE = re.compile(
+    r&quot;(?&lt;!\d)(\d{4})(?:년\s*(\d{1,2})월\s*(\d{1,2})일|([./-])(\d{1,2})\4(\d{1,2}))(?!\d)&quot;
+)
+# 원화는 억·만 단위와 천/백/십을 결합한다. 달러는 $ 정수로 제한한다.
+NUM = r&quot;(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)&quot;
+GROUP = rf&quot;(?:(?:{NUM})?천\s*)?(?:(?:{NUM})?백\s*)?(?:(?:{NUM})?십\s*)?(?:{NUM})?&quot;
+MONEY = re.compile(
+    rf&quot;(?&lt;![\d,.$])(?:\$\s*{NUM}(?!\d|[.,]\d)|(?=[0-9천백십])(?:{GROUP}\s*억\s*)?(?:{GROUP}\s*만\s*)?{GROUP}\s*원)&quot;
+)
+# HTTP(S)와 www 주소를 인식하고 문장 끝의 구두점은 후처리한다.
+URL = re.compile(
+    r&quot;&quot;&quot;(?&lt;![a-zA-Z0-9])(?:https?://|www\.)(?:[a-z0-9-]+\.)+[a-z]{2,}(?::[0-9]+)?(?:[/?#][a-z0-9._~:/?#\[\]@!$&amp;&#x27;()*+,;=%-]*)?&quot;&quot;&quot;,
+    re.I,
+)
+# 억·만 사이의 묶음에서 생략된 1(예: 천)을 복원한다.
+PARTS = re.compile(r&quot;(\d*)([천백십])|(\d+)&quot;)
+
+
+def money(raw):
+    clean = raw.replace(&quot;,&quot;, &quot;&quot;).replace(&quot; &quot;, &quot;&quot;).replace(&quot;원&quot;, &quot;&quot;).replace(&quot;$&quot;, &quot;&quot;)
+    total = 0
+    for unit, scale in [(&quot;억&quot;, 10**8), (&quot;만&quot;, 10**4), (&quot;&quot;, 1)]:
+        if unit and unit not in clean:
+            continue
+        group, clean = clean.split(unit, 1) if unit else (clean, &quot;&quot;)
+        part = sum(
+            int(n or 1) * {&quot;천&quot;: 1000, &quot;백&quot;: 100, &quot;십&quot;: 10}[u] if u else int(end)
+            for n, u, end in PARTS.findall(group)
+        )
+        total += part * scale
+    return total
+
+
+def extract(text):
+    &quot;&quot;&quot;동일 종류 안에서 원문 순서와 중복을 보존하고 금액에는 통화도 붙인다.&quot;&quot;&quot;
+    result = {&quot;email&quot;: [], &quot;phone&quot;: [], &quot;date&quot;: [], &quot;money&quot;: [], &quot;url&quot;: []}
+    for m in URL.finditer(text):
+        addr = m[0].rstrip(&quot;.,;!?)&quot;)
+        u = urlsplit(addr if &quot;://&quot; in addr else &quot;https://&quot; + addr)
+        result[&quot;url&quot;].append(
+            urlunsplit((u.scheme.lower(), u.netloc.lower(), u.path, u.query, u.fragment))
+        )
+    text = URL.sub(&quot; &quot;, text)
+    for addr in EMAIL.findall(text):
+        local, domain = addr.rsplit(&quot;@&quot;, 1)
+        result[&quot;email&quot;].append(local + &quot;@&quot; + domain.lower())
+    for parts in PHONE.findall(text):
+        result[&quot;phone&quot;].append(&quot;-&quot;.join(parts))
+    for year, m1, d1, sep, m2, d2 in DATE.findall(text):
+        try:
+            result[&quot;date&quot;].append(date(int(year), int(m1 or m2), int(d1 or d2)).isoformat())
+        except ValueError:
+            continue
+    for m in MONEY.finditer(text):
+        result[&quot;money&quot;].append(
+            {&quot;amount&quot;: money(m[0]), &quot;currency&quot;: &quot;USD&quot; if m[0].startswith(&quot;$&quot;) else &quot;KRW&quot;}
+        )
+    return result
+</code></pre></details><details><summary>main.py</summary><pre><code>&quot;&quot;&quot;한 문장에서 정보와 감성 근거를 함께 출력한다.&quot;&quot;&quot;
+
+import argparse
+import json
+from extract import extract
+from sentiment import analyze
+
+if __name__ == &quot;__main__&quot;:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--text&quot;, required=True)
+    text = parser.parse_args().text
+    print(
+        json.dumps(
+            {&quot;entities&quot;: extract(text), &quot;sentiment&quot;: analyze(text)},
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+</code></pre></details><details><summary>sentiment.py</summary><pre><code>&quot;&quot;&quot;자체 구축한 일반·쇼핑 어휘와 국소 부정 및 강조 규칙.&quot;&quot;&quot;
+
+from pathlib import Path
+import re
+
+LEX = {}
+DOMAIN = set()
+for line in Path(__file__).with_name(&quot;lexicon.txt&quot;).read_text(encoding=&quot;utf8&quot;).splitlines():
+    if not line or line.startswith(&quot;#&quot;):
+        continue
+    weight, domain, *words = line.split()
+    for word in words:
+        if word in LEX:
+            raise ValueError(word)
+        LEX[word] = int(weight)
+        if domain == &quot;쇼핑&quot;:
+            DOMAIN.add(word)
+
+# 한글 어절과 절 경계를 분리한다. 문장부호 너머로 부정을 전파하지 않는다.
+TOKEN = re.compile(r&quot;[가-힣]+|[.,!?;]&quot;)
+# 기본형 어간 뒤에 붙을 수 있는 빈도 높은 활용과 조사를 제한한다.
+ENDING = re.compile(
+    r&quot;(?:다|다니|아|어|요|아요|어요|습니다|네요|네|군요|고|지만|아서|어서|았어요|었어요|았다|었다|았고|었고|은|는|이|가|도|만|던|한|하게|한데|한건|게|지|음|점|하다|해|해요|합니다|했어요|했다|이에요|예요|이다|입니다|인|으로|이라|라|고요)?&quot;
+)
+# 뒤따르는 부정 보조 용언만 한 어절 범위에서 검사한다.
+NEG_END = re.compile(r&quot;^(않|못하|못했|아니|아닌|없)&quot;)
+BOOST = {
+    &quot;아주&quot;: 1.5,
+    &quot;정말&quot;: 1.5,
+    &quot;매우&quot;: 1.5,
+    &quot;너무&quot;: 1.5,
+    &quot;진짜&quot;: 1.5,
+    &quot;엄청&quot;: 2,
+    &quot;완전&quot;: 2,
+    &quot;굉장히&quot;: 2,
+}
+FORMS = {}
+for word in LEX:
+    stem = word[:-1] if word.endswith(&quot;다&quot;) else word
+    FORMS[stem] = word
+    if stem.endswith(&quot;하&quot;):
+        for form in (&quot;해&quot;, &quot;했&quot;, &quot;합&quot;, &quot;한&quot;, &quot;할&quot;):
+            FORMS[stem[:-1] + form] = word
+FORMS.update(
+    {
+        &quot;빨라&quot;: &quot;빠르다&quot;,
+        &quot;빨랐&quot;: &quot;빠르다&quot;,
+        &quot;나빠&quot;: &quot;나쁘다&quot;,
+        &quot;나빴&quot;: &quot;나쁘다&quot;,
+        &quot;예뻐&quot;: &quot;예쁘다&quot;,
+        &quot;비싸&quot;: &quot;비싸다&quot;,
+        &quot;아쉬워&quot;: &quot;아쉽다&quot;,
+        &quot;기뻐&quot;: &quot;기쁘다&quot;,
+        &quot;느려&quot;: &quot;느리다&quot;,
+        &quot;쉬워&quot;: &quot;쉽다&quot;,
+        &quot;어려워&quot;: &quot;어렵다&quot;,
+        &quot;부드러워&quot;: &quot;부드럽다&quot;,
+        &quot;귀여워&quot;: &quot;귀엽다&quot;,
+        &quot;고마워&quot;: &quot;고맙다&quot;,
+        &quot;저렴해&quot;: &quot;저렴하다&quot;,
+        &quot;만족스러워&quot;: &quot;만족스럽다&quot;,
+    }
+)
+STEMS = sorted(FORMS, key=len, reverse=True)
+
+
+def match(token):
+    if token in LEX:
+        return token
+    for stem in STEMS:
+        if token.startswith(stem) and ENDING.fullmatch(token[len(stem) :]):
+            return FORMS[stem]
+
+
+def analyze(text, rules=True):
+    &quot;&quot;&quot;부정어 수의 홀짝으로 부호를 정한 뒤 인접한 강조어를 곱한다.&quot;&quot;&quot;
+    tokens = TOKEN.findall(text)
+    hits = []
+    for i, t in enumerate(tokens):
+        word = match(t)
+        if not word:
+            continue
+        left = tokens[max(0, i - 2) : i]
+        right = tokens[i + 1 : i + 3]
+        prefix = bool(left and left[-1] in {&quot;안&quot;, &quot;못&quot;})
+        suffix = bool(right and NEG_END.match(right[0]))
+        # &#x27;좋지 않은 것은 아니다&#x27;의 두 부정은 서로 상쇄한다.
+        double = (
+            suffix
+            and len(right) &gt; 1
+            and right[1] in {&quot;건&quot;, &quot;것은&quot;, &quot;게&quot;}
+            and tokens[i + 3 : i + 4]
+            and tokens[i + 3].startswith(&quot;아니&quot;)
+        )
+        neg = (int(prefix) + int(suffix) + int(bool(double))) if rules else 0
+        before = left[:-1] if prefix else left
+        factor = BOOST.get(before[-1], 1.0) if before and rules else 1.0
+        value = LEX[word] * (-1) ** neg * factor
+        hits.append(
+            dict(token=t, word=word, base=LEX[word], negations=neg, weight=factor, score=value)
+        )
+    score = sum(h[&quot;score&quot;] for h in hits)
+    return dict(
+        score=score, label=&quot;긍정&quot; if score &gt; 0 else &quot;부정&quot; if score &lt; 0 else &quot;중립&quot;, hits=hits
+    )
+</code></pre></details><details><summary>test_rules.py</summary><pre><code>&quot;&quot;&quot;정규화, 오검출과 부정 범위 검사.&quot;&quot;&quot;
+import unittest
+from extract import extract
+from sentiment import analyze
+
+
+class RuleTests(unittest.TestCase):
+    def test_examples(self):
+        found = extract(&quot;A.b+lab@EXAMPLE.ORG 02-123-4567 03112345678 010.1234.5678&quot;)
+        self.assertEqual(found[&quot;email&quot;], [&quot;A.b+lab@example.org&quot;])
+        self.assertEqual(found[&quot;phone&quot;], [&quot;02-123-4567&quot;, &quot;031-1234-5678&quot;, &quot;010-1234-5678&quot;])
+
+    def test_date_and_url(self):
+        found = extract(&quot;2024/2/29 2025-2-29 &lt;https://example.org/2025/01/10?q=2&gt;&quot;)
+        self.assertEqual(found[&quot;date&quot;], [&quot;2024-02-29&quot;])
+        self.assertEqual(found[&quot;url&quot;], [&quot;https://example.org/2025/01/10?q=2&quot;])
+
+    def test_money(self):
+        found = extract(&quot;1억 2천만원, 10,000원, $100&quot;)
+        self.assertEqual([e[&quot;amount&quot;] for e in found[&quot;money&quot;]], [120000000, 10000, 100])
+        self.assertEqual(found[&quot;money&quot;][-1][&quot;currency&quot;], &quot;USD&quot;)
+
+    def test_sentiment(self):
+        for phrase, score in [(&quot;매우 좋다&quot;, 3), (&quot;안 좋다&quot;, -2), (&quot;나쁘지 않았다&quot;, 2),
+                             (&quot;좋지 않은 것은 아니다&quot;, 2), (&quot;매우. 좋다&quot;, 2),
+                             (&quot;정말 맛있지 않았어요&quot;, -3), (&quot;&quot;, 0)]:
+            with self.subTest(phrase=phrase):
+                self.assertEqual(analyze(phrase)[&quot;score&quot;], score)
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre></details></section></article></main>
+    <footer class="wrap"><a href="#home">맨 위로 ↑</a>코디세이 AI 심화 학습 &nbsp; · &nbsp; <a style="float:none" href="https://usr.codyssey.kr/learning/learningMap?projectNo=136002">학습 지도</a></footer>
+    <dialog id="zoom"><button id="dismiss">닫기 ×</button><img id="large" alt=""></dialog>
+    <script type="application/json" id="data">{}</script><script>"use strict";
+const $=id=>document.getElementById(id);
+const D=JSON.parse($('data').textContent);
+function connect(ids,fn){
+  for(const id of ids)$(id).addEventListener('input',fn);
+  fn();
+}
+if($('lr')) connect(['lr'],()=>{
+  const lr=+$('lr').value, a=1-2*lr, points=Array.from({length:13},(_,i)=>5*Math.pow(a,i));
+  const max=Math.max(...points.map(Math.abs)),y=x=>52.5-46*x/max;
+  const p=points.map((x,i)=>[10+48*i,y(x)]);
+  $('slope').innerHTML='<polyline fill="none" stroke="#058275" stroke-width="2.5" points="'+p.map(v=>v.join(',')).join(' ')+'"/>'+p.map(([u,v])=>'<circle fill="#134460" cx="'+u+'" cy="'+v+'" r="3.5"/>').join('');
+  $('lrshow').textContent=lr.toFixed(2);
+  $('gd').textContent=(lr===0?'정지':lr===.5?'한 번에 수렴':lr<1?'수렴':lr===1?'같은 거리에서 진동':'발산')+' · 12회 뒤 x = '+points[12].toFixed(4);
+  $('factor').textContent='매 단계 좌표에 '+a.toFixed(2)+'을 곱합니다. 그래프의 세로 범위는 ±'+max.toFixed(2)+'입니다.';
+});
+if($('query')){
+  const stop=new Set(D.stop);
+  const tokens=t=>(t.toLowerCase().replaceAll('’',"'").replaceAll("won't","will not").replaceAll("can't","can not").replaceAll("n't"," not").replaceAll("'s"," ").match(/[a-z]+/g)||[]).filter(w=>w.length>1&&!stop.has(w));
+  const df=new Map(),docs=D.reviews.map(([id,t])=>[id,t,tokens(t)]);
+  for (const [,,terms] of docs) for(const w of new Set(terms)) df.set(w,(df.get(w)||0)+1);
+  function vector(terms){
+    const v=new Map();
+    for (const w of terms)if(df.has(w))v.set(w,(v.get(w)||0)+1);
+    let len=0;
+    for(const [w,n] of v){
+      const val=n*(1+Math.log((docs.length+1)/(df.get(w)+1)));
+      v.set(w,val);len+=val**2;
+    }
+    for(const [w,n] of v)v.set(w,n/Math.sqrt(len));
+    return v;
+  }
+  const corpus=docs.map(([id,t,words])=>[id,t,vector(words)]);
+  function run(){
+    const q=vector(tokens($('query').value)),out=$('found');
+    out.replaceChildren();
+    if(!q.size){out.textContent='어휘에 있는 영어 단어를 입력해 보세요. 예를 들어 pizza, delicious, service를 검색할 수 있습니다.';return}
+    const best=corpus.map(([id,t,v])=>{
+      let s=0;for(const [w,a] of v)s+=a*(q.get(w)||0);
+      return [id,t,s];
+    }).sort((a,b)=>b[2]-a[2]).slice(0,5);
+    for(const [id,t,s] of best){
+      const row=document.createElement('div');row.className='entry';
+      for(const value of [id,s.toFixed(5),t.slice(0,135)]){
+        const cell=document.createElement(value===id?'b':'span');cell.textContent=value;row.append(cell);
+      }
+      out.append(row);
+    }
+  }
+  $('search').onsubmit=e=>{e.preventDefault();run()};run();
+}
+if($('neg')) connect(['neg','boost'],()=>{
+  const n=+$('neg').value,weight=$('boost').checked?1.5:1;
+  const result=2*((-1)**n)*weight;
+  $('sentence').textContent=($('boost').checked?'정말 ':'')+['좋다','좋지 않다','좋지 않은 것은 아니다'][n];
+  $('calc').textContent='기본 +2 × '+(n%2?'(−1)':'(+1)')+' × '+weight+' = '+(result>0?'+':'')+result+'  ·  '+(result>0?'긍정':'부정');
+});
+if($('person')) connect(['person'],()=>{
+  const r=D.shap.cases[$('person').value], pct=x=>(100*x).toFixed(2)+'%';
+  $('prob').textContent='C'+r.cluster+' · 예측 '+pct(r.probability);
+  const names=['나이','소득','소비 점수','부채 비율','카드 수','연체 횟수'];
+  const sorted=Object.entries(r.contributions).map(([k,v],i)=>[names[i],v]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  $('contrib').textContent='기준 '+pct(D.shap.base)+'에 더한 값  /  '+sorted.map(([name,num])=>name+' '+(num>0?'+':'')+(100*num).toFixed(2)+'%p').join('  ·  ');
+});
+if($('ep')) connect(['ep'],()=>{
+  const epoch=+$('ep').value;
+  $('now').textContent=epoch+'회';
+  const values=D.curve[epoch];
+  $('bars').replaceChildren();
+  ['Zero','Random','He'].forEach((name,i)=>{
+    const row=document.createElement('div');row.className='bar';
+    const val=Number(values[i]);
+    row.innerHTML='<span>'+name+'</span><div><i style="width:'+100*val/2.5+'%"></i></div><b>'+val.toFixed(4)+'</b>';
+    $('bars').append(row);
+  });
+});
+const modal=$('zoom');
+for(const button of document.querySelectorAll('figure button')){
+  button.onclick=()=>{
+    const img=button.querySelector('img');
+    $('large').src=img.src;$('large').alt=img.alt;modal.showModal();
+  };
+}
+$('dismiss').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const links=Array.from(document.querySelectorAll('.nav a'));
+function active(){
+  const j=links.filter(l=>$(l.hash.slice(1)).getBoundingClientRect().top<175).length-1;
+  links.forEach((l,i)=>{l.classList.toggle('current',i===Math.max(0,j))});
+}
+window.addEventListener('scroll',active,{passive:true});active();
+$('print').onclick=()=>window.print();
+</script></body></html>

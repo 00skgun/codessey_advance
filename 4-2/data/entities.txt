@@ -1,0 +1,60 @@
+email|안내를 desk@example.com 으로 주세요.|desk@example.com
+email|반품처는 order.returns@shop.example.org 입니다.|order.returns@shop.example.org
+email|담당 주소 Box@EXAMPLE.COM 확인 부탁해요.|Box@example.com
+email|사본은 sales+kr@example.net 에도 보내 주세요.|sales+kr@example.net
+email|공지 수신은 news_1@example.org 로 선택합니다.|news_1@example.org
+email|연락처는 <qa-lab@test.example.com>입니다.|qa-lab@test.example.com
+email|문의는 test99@example.co.kr 로 받습니다.|test99@example.co.kr
+email|청구서는 bill@sub.mail.example.org 에 있습니다.|bill@sub.mail.example.org
+email|help@example.com으로 접수할까요?|help@example.com
+email|그룹 주소는 team.a@example.net입니다.|team.a@example.net
+email|문의 메일은 contact [at] example.com 입니다.|contact@example.com
+email|메일이 잘못 적혀 있습니다. no@@example.com|-
+phone|가상 번호 010-0000-1234로 확인하세요.|010-0000-1234
+phone|대표 전화는 02-000-1111입니다.|02-000-1111
+phone|상담은 031-0000-2222입니다.|031-0000-2222
+phone|안내 전화 01000003333을 저장하세요.|010-0000-3333
+phone|내선 대신 02 0000 4444로 주세요.|02-0000-4444
+phone|교환 번호는 070.0000.5555입니다.|070-0000-5555
+phone|예시 번호는 051-000-6666입니다.|051-000-6666
+phone|주문 창구 번호 010 0000 7777 확인 바랍니다.|010-0000-7777
+phone|접수는 0420008888로 가능합니다.|042-000-8888
+phone|배송팀 032.000.9999를 누르세요.|032-000-9999
+phone|해외에서는 +82 10 0000 1111로 연결하세요.|010-0000-1111
+phone|전화번호가 010-00으로 잘렸습니다.|-
+date|예약일은 2024년 1월 15일입니다.|2024-01-15
+date|출고일 2024/01/09 확인 부탁합니다.|2024-01-09
+date|만료일은 2025-05-08입니다.|2025-05-08
+date|신청은 2025.3.5에 열립니다.|2025-03-05
+date|2024-02-29에 이벤트가 있습니다.|2024-02-29
+date|납부는 2026년12월1일까지입니다.|2026-12-01
+date|점검 날짜는 2027/8/1입니다.|2027-08-01
+date|청약 철회 기한 2026-9-30을 확인하세요.|2026-09-30
+date|게시일은 2024.10.12입니다.|2024-10-12
+date|개장일 2025년 11월 9일이 다가옵니다.|2025-11-09
+date|여행 예정일은 15 Jan 2026입니다.|2026-01-15
+date|2025-02-29는 달력에 없습니다.|-
+money|결제 금액은 10,000원입니다.|KRW10000
+money|총 예산은 1억 2천만원입니다.|KRW120000000
+money|구독료는 $100입니다.|USD100
+money|배송비 3500원을 더합니다.|KRW3500
+money|환급 예정 금액은 5만 원입니다.|KRW50000
+money|선물은 3천5백원으로 정했습니다.|KRW3500
+money|쿠폰으로 1,500 원 할인합니다.|KRW1500
+money|견적은 $1,200입니다.|USD1200
+money|비용이 2억 3500만 400원입니다.|KRW235000400
+money|현금 천원을 받았어요.|KRW1000
+money|총액은 ₩25,000입니다.|KRW25000
+money|입력 단위는 원입니다.|-
+url|자세한 설명은 https://www.example.com/path?query=value 에 있어요.|https://www.example.com/path?query=value
+url|http://example.org 를 확인하세요.|http://example.org
+url|쇼핑은 www.example.net/shop 에서 합니다.|https://www.example.net/shop
+url|공지 <https://EXAMPLE.ORG/MyPage>를 보세요.|https://example.org/MyPage
+url|접수처는 https://example.com/a-b?x=1&y=2입니다.|https://example.com/a-b?x=1&y=2
+url|바로가기 https://example.com/#start 를 누르세요.|https://example.com/#start
+url|주소는 https://sub.example.org:8080/a 입니다.|https://sub.example.org:8080/a
+url|설문은 (https://example.net/survey).|https://example.net/survey
+url|이벤트는 https://example.org/2026/12/01 에서 확인하세요.|https://example.org/2026/12/01
+url|매장 안내는 http://www.example.com/입니다.|http://www.example.com/
+url|문서 경로는 ftp://files.example.org/data 입니다.|ftp://files.example.org/data
+url|잘못된 링크 https:// 를 수정합니다.|-

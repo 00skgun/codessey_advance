@@ -1,0 +1,6 @@
+﻿id,type,text,expected,found
+11,email,문의 메일은 contact [at] example.com 입니다.,contact@example.com,[]
+23,phone,해외에서는 +82 10 0000 1111로 연결하세요.,010-0000-1111,[]
+35,date,여행 예정일은 15 Jan 2026입니다.,2026-01-15,[]
+47,money,"총액은 ₩25,000입니다.",KRW25000,[]
+59,url,문서 경로는 ftp://files.example.org/data 입니다.,ftp://files.example.org/data,[]

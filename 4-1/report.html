@@ -1,0 +1,532 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A4-1 · 문서 검색 | Codyssey</title><style>*{box-sizing:border-box}
+:root{--ink:#112f40;--sub:#496276;--light:#f2f6f7;--edge:#d9e3e6;--teal:#006e68;--bright:#95edce;--paper:white;--accent:#cb4b24;scroll-padding-top:96px}
+body{margin:0;font:16px/1.85 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);background:#f6f8f8;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button,select,input[type=text]{background:white;border:1px solid #a9c2c7;border-radius:9px;padding:7px 15px}
+button:hover,button:focus-visible{color:var(--teal);background:#eff9f7}
+:focus-visible{outline:3px solid #eb9057;outline-offset:3px}
+.wrap{max-width:1220px;padding:0 36px;margin:auto}
+.mast{background:var(--ink);color:white;border-top:5px solid #6ae5c6;overflow:hidden}
+.hero{min-height:260px;display:flex;justify-content:space-between;align-items:center;position:relative;padding:38px 0;gap:20px}
+.hero div{position:relative;z-index:1}
+.hero svg{width:min(36%,420px);flex-shrink:0}
+.hero h1{font-size:clamp(34px,4.1vw,58px);letter-spacing:-.06em;line-height:1.18;margin:15px 0 18px}
+.hero p{color:#d7e8eb;margin:0;font-size:16px;line-height:1.8}
+.tag{font:700 12px/1.4 Consolas,monospace;letter-spacing:.14em;color:var(--bright)}
+.top{background:white;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--edge)}
+.nav{display:flex;align-items:center;gap:4px;min-height:66px}
+.nav a{white-space:nowrap;text-decoration:none;font-size:14px;padding:18px 15px;color:var(--sub);font-weight:bold;border-bottom:3px solid transparent}
+.nav a:first-child{padding-left:0}
+.nav a.current,.nav a:hover{color:var(--teal);border-color:var(--teal)}
+.nav b{font:700 14px Consolas,monospace;margin-right:7px}
+.nav button{margin-left:auto;font-size:13px;white-space:nowrap;font-weight:bold}
+article{padding-top:66px;display:grid;grid-template-columns:222px minmax(0,1fr);column-gap:36px;align-items:start;border-bottom:1px solid #cddadd}
+aside{position:sticky;top:98px;padding:0 0 25px}
+aside strong{display:block;font:bold 36px/1.3 Consolas,monospace;letter-spacing:-.06em;color:var(--teal)}
+aside p{font-size:15px;line-height:1.65;color:var(--sub);margin:7px 0 20px}
+aside a{display:block;color:var(--sub);font-size:13px;line-height:1.55;margin-bottom:12px;text-decoration:none;padding:0 0 0 12px;border-left:2px solid #cfdadd}
+aside a:hover{color:var(--teal);border-color:var(--teal)}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.055em;line-height:1.35;margin:0 0 16px}
+h3{font-size:23px;line-height:1.45;letter-spacing:-.045em;margin:42px 0 14px}
+section{min-width:0;padding-bottom:55px}
+section>p:first-of-type{color:var(--sub);font-size:18px;margin:0 0 25px}
+p{margin:0 0 17px}
+strong{color:#10394d}
+ul{padding-left:23px}
+li{margin-bottom:10px}
+code,pre,.num{font: .91em/1.65 "Cascadia Mono",Consolas,monospace;word-break:break-word}
+code{background:#e6eef1;color:#17465b;border-radius:5px;padding:2px 5px}
+pre{background:#122f40;color:#e6f7ff;padding:20px 24px;border-radius:12px;overflow:auto;letter-spacing:0;white-space:pre;tab-size:4;font-size:14px}
+pre code{font:inherit;color:inherit;padding:0;background:none}
+.tablewrap{overflow:auto;margin:20px 0 25px;border:1px solid var(--edge);border-radius:12px;background:white}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--edge)}
+th{background:#e9f1f2;color:#22495b;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--teal);font-weight:bold;white-space:nowrap}
+tbody tr:hover{background:#f6fbfa}
+figure{border:1px solid var(--edge);background:white;text-align:center;border-radius:15px;overflow:hidden;margin:22px 0}
+figcaption{border-top:1px solid #e5edef;font-size:14px;padding:12px 20px;color:var(--sub);line-height:1.6}
+figure button{width:100%;padding:12px;cursor:zoom-in;border:0;border-radius:0;display:block}
+figure button:hover{background:#f7fcfc}
+img{display:block;width:100%;height:auto;max-height:465px;object-fit:contain}
+details{border:1px solid var(--edge);border-radius:11px;background:white;margin:9px 0;min-width:0}
+summary{padding:12px 18px;font-size:14px;font-weight:bold;color:var(--teal)}
+details pre{margin:0;border-radius:0 0 11px 11px;max-height:530px}
+.lab{padding:24px 28px;border-radius:18px;background:#fff;border:1px solid #d3e4e3;box-shadow:0 7px 22px #1a526307;margin:26px 0 34px}
+.lab .tag{color:var(--teal)}
+.lab h3{margin:6px 0 18px;font-size:21px}
+.lab p{font-size:14px;color:var(--sub);margin:10px 0 0}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+label{font-size:15px;font-weight:600}
+input[type=range]{width:min(260px,100%);accent-color:var(--teal);vertical-align:middle}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;vertical-align:middle}
+input[type=text]{flex:1;min-width:0;width:100%}
+.controls button{background:var(--teal);border-color:var(--teal);font-weight:bold;color:white}
+.output{margin:18px 0 0;background:#eff8f5;border-radius:12px;padding:16px 18px;font-variant-numeric:tabular-nums}
+.output strong{color:var(--teal);font-size:19px}
+.output p{margin-top:3px}
+.entry{display:grid;grid-template-columns:60px 75px 1fr;gap:10px;font-size:14px;line-height:1.55;padding:9px 0;border-bottom:1px solid #d2e7df;word-break:normal}
+.entry:last-child{border:0}
+.entry b,.bar b{color:var(--teal)}
+.bar{display:grid;grid-template-columns:68px 1fr 70px;align-items:center;gap:12px;font-size:14px;margin:7px 0}
+.bar i{display:block;min-width:2px;height:12px;border-radius:4px;background:#008979}
+.bar:first-child i{background:#617b91}
+.bar:nth-child(2) i{background:#cf633a}
+.bar b{text-align:right}
+#slope{display:block;width:100%;height:105px;background:linear-gradient(transparent 49%,#adc8c3 50%,transparent 51%);margin:10px 0}
+dialog{border:none;border-radius:16px;width:min(96vw,1320px);padding:16px}
+dialog::backdrop{background:#0c2638cc}
+dialog button{float:right}
+dialog img{max-height:78vh;clear:both}
+footer{padding:30px 0 50px;font-size:14px;color:var(--sub)}
+footer a{float:right}
+@media(max-width:1040px){.nav{overflow-x:auto}.nav a{padding:16px 10px}article{grid-template-columns:175px minmax(0,1fr);column-gap:22px}.wrap{padding:0 24px}}
+@media(max-width:800px){.hero{min-height:200px}.hero svg{display:none}article{display:block;padding-top:36px}aside{position:static;padding:0 0 10px}aside strong{font-size:20px}aside a,aside p{display:none}.wrap{padding:0 18px}.lab{padding:18px}.nav{min-height:54px}.nav a{font-size:13px;padding:14px 9px}body{font-size:15px}section>p:first-of-type{font-size:16px}h3{font-size:20px}th,td{padding:10px}td:last-child{min-width:150px}.entry{grid-template-columns:54px 1fr}.entry span:last-child{grid-column:1/-1}.controls select{max-width:100%}pre{padding:16px;font-size:13px}section{padding-bottom:34px}}
+@media print{body{font-size:10pt;background:#fff}.hero{min-height:0;padding:0}.hero h1{font-size:24pt}.mast,.hero p,.tag{color:black;background:white}.hero svg,.top,aside a,.controls,details,footer,.lab,.tag{display:none}.wrap{padding:0}article{display:block;break-before:page;padding-top:15px}article:first-child{break-before:auto}aside{position:static;padding:0}aside strong{font-size:18px}aside p{display:none}h3,h2{break-after:avoid}pre{white-space:pre-wrap;color:black;background:#eee}figure,table,tr,pre{break-inside:avoid}img{max-height:360px}table{font-size:9pt}.tablewrap{overflow:visible}th,td{padding:6px}h3{margin-top:20px}}
+</style></head>
+    <body id="home"><header class="mast"><div class="wrap"><div class="hero"><div><span class="tag">CODYSSEY &nbsp; / &nbsp; AI ADVANCED</span><h1>A4-1 · 문서 검색</h1><p>리뷰 검색과 문서 분류</p></div><svg viewBox="0 0 390 210" aria-hidden="true"><ellipse cx="193" cy="100" rx="22" ry="10" fill="none" stroke="#82c5cc" opacity="0.925" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="44" ry="20" fill="none" stroke="#82c5cc" opacity="0.85" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="66" ry="30" fill="none" stroke="#82c5cc" opacity="0.775" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="88" ry="40" fill="none" stroke="#82c5cc" opacity="0.7" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="110" ry="50" fill="none" stroke="#82c5cc" opacity="0.625" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="132" ry="60" fill="none" stroke="#82c5cc" opacity="0.55" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="154" ry="70" fill="none" stroke="#82c5cc" opacity="0.475" transform="rotate(-20 193 100)"/><ellipse cx="193" cy="100" rx="176" ry="80" fill="none" stroke="#82c5cc" opacity="0.4" transform="rotate(-20 193 100)"/><polyline points="348,32 280,144 282,42 224,147 224,64 194,128 204,79 193,100" fill="none" stroke="#97efd3" stroke-width="2.3"/><circle cx="348" cy="32" r="4" fill="#94edcc"/><circle cx="280" cy="144" r="4" fill="#94edcc"/><circle cx="282" cy="42" r="4" fill="#94edcc"/><circle cx="224" cy="147" r="4" fill="#94edcc"/><circle cx="224" cy="64" r="4" fill="#94edcc"/><circle cx="194" cy="128" r="4" fill="#94edcc"/><circle cx="204" cy="79" r="4" fill="#94edcc"/><circle cx="193" cy="100" r="7" fill="#ffb587"/></svg></div></div></header>
+    <div class="top"><nav class="wrap nav" aria-label="문제 선택"><a href="#a4-1"><b>A4-1</b>문서 검색</a><button id="print">인쇄</button></nav></div>
+    <main class="wrap"><article id="a4-1"><aside><strong>A4-1</strong><p>좋은 음식을 검색하면 왜 부정적인 리뷰도 나올까?</p><a href="#part-4-1-0">01 · 구현 요약</a><a href="#part-4-1-1">02 · 검증과 실험</a><a href="#part-4-1-2">03 · 한계와 개선 방향</a><a href="#source-4-1">파이썬 코드</a></aside>
+    <section><h2>리뷰 검색과 문서 분류</h2>
+<p>검색어와 가까운 문장을 찾는 일과 그 문장이 긍정적인지 판별하는 일을 같은 단어 벡터로 풀었다. 검색 결과에 부정적인 리뷰가 올라오는 이유도 두 작업의 차이로 설명할 수 있다.</p><div class="lab"><span class="tag">실험해 보기   /   A4-1</span><h3>리뷰 740개에서 가까운 문장 찾기</h3><form class="controls" id="search"><input aria-label="영문 검색어" id="query" maxlength="120" type="text" value="good food service"/><button>검색</button></form>
+<div aria-live="polite" class="output" id="found"></div><p>왼쪽부터 리뷰 ID, 코사인 유사도, 원문입니다. food만 검색했을 때와 not good을 검색했을 때의 순위를 비교해 보세요.</p></div>
+<h3 id="part-4-1-0">01 · 구현 요약</h3>
+<p><code>data/reviews.csv</code>의 영문 음식점 리뷰 740개를 사용한다. Python 3.12에서 아래 명령으로 재현했다. 기본 실행에 다운로드는 필요 없다.</p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+python main.py --query "good food service" --topk 5
+python main.py --evaluate
+</code></pre>
+<p><strong>정제와 토큰화</strong>  소문자로 바꾸고 축약형의 부정을 not으로 풀었다. 영문자만 남기고 한 글자, 관사, 대명사 등은 제외한다. 흔한 기능어 때문에 서로 다른 리뷰가 가깝게 보이는 현상을 줄이기 위해서다. not, no, never는 긍정과 부정의 구분에 필요하므로 보존한다. 유사어의 의미와 강도가 달라질 수 있어 good과 great은 합치지 않았다.</p>
+<p><strong>가중치 계산</strong> <code>main.py</code>의 <code>Tfidf.counts</code>가 문서마다 단어가 등장한 횟수를 센다. 문서 수 N, 특정 단어가 있는 문서 수 df에 대해 <code>idf = ln((1+N)/(1+df)) + 1</code>을 곱한다. 한 리뷰 안에서 여러 번 나와도 df는 한 번만 증가한다. 각 행을 L2 길이로 나누고 길이가 0이면 영벡터로 둔다.</p>
+<p><strong>검색과 분류</strong>  검색은 전체 문서로 어휘를 만들고 같은 IDF를 질의에 적용한다. 길이가 1인 두 벡터의 내적은 코사인 유사도다. 내림차순 정렬 후 동점일 때 원본 순서를 유지한다. 등록된 단어가 없는 질의는 빈 목록을 반환한다. 분류에서는 원문을 먼저 나눠 학습 문서로만 어휘와 IDF를 구하고 로지스틱 회귀에 넣었다.</p>
+<h3 id="part-4-1-1">02 · 검증과 실험</h3>
+<pre><code class="language-text">0.94283  Y0690  Good food , good service .
+0.80775  Y0606  The food is good.
+0.69875  Y0974  The food wasn't good.
+0.64435  Y0300  The food was excellent and service was very good.
+0.63131  Y0336  Great service and food.
+</code></pre>
+<p>세 번째 문서는 food와 good을 공유하지만 평가는 부정적이다. 단어의 겹침만으로 검색한 점수는 감성 확률과 의미가 다르다.</p>
+<p>검증에만 사용한 <code>TfidfVectorizer</code>는 직접 만든 어휘와 tokenizer를 공유한다. <code>token_pattern=None, lowercase=False, sublinear_tf=False, smooth_idf=True, norm='l2', use_idf=True, binary=False</code>로 고정했다. 이 비교는 가중치 계산과 정규화를 검증하며 토큰화의 품질은 별도 문제다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>검증 항목</th>
+<th style="text-align: right;">측정값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>계층 분할, random_state=42</td>
+<td style="text-align: right;">학습 592 / 시험 148</td>
+</tr>
+<tr>
+<td>학습 어휘</td>
+<td style="text-align: right;">1,285개</td>
+</tr>
+<tr>
+<td>최대 절대 오차, 학습 / 시험</td>
+<td style="text-align: right;">2.22×10⁻¹⁶ / 1.11×10⁻¹⁶</td>
+</tr>
+<tr>
+<td>정확도</td>
+<td style="text-align: right;">125/148 = 84.46%</td>
+</tr>
+<tr>
+<td>긍정 F1 / Macro F1</td>
+<td style="text-align: right;">0.8497 / 0.8444</td>
+</tr>
+</tbody>
+</table></div>
+<figure><button aria-label="그림 확대 · 세로는 정답, 가로는 예측이다. 부정 13건과 긍정 10건을 틀렸다"><img alt="세로는 정답, 가로는 예측이다. 부정 13건과 긍정 10건을 틀렸다" height="589" loading="eager" src="data:image/png;base64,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" width="625"/></button><figcaption>세로는 정답, 가로는 예측이다. 부정 13건과 긍정 10건을 틀렸다</figcaption></figure>
+<p>원본 수치는 <code>outputs/validation.json</code>, 23개 오분류의 단어별 로짓 기여도와 미등록 어휘는 <code>outputs/errors.csv</code>에서 볼 수 있다.</p>
+<h3 id="part-4-1-2">03 · 한계와 개선 방향</h3>
+<p>단어 순서를 버리는 BoW 방식에서는 같은 단어도 쓰인 위치에 따라 달라지는 뜻을 놓친다. 아래 숫자는 해당 토큰의 TF-IDF 값에 회귀 계수를 곱한 값이다. 양수는 긍정 방향이다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>정답 → 예측</th>
+<th>실제 원인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y0177</td>
+<td>부정 → 긍정</td>
+<td>불만을 나타내는 leaves와 desired가 학습 어휘에 없어 here의 +0.364가 두드러졌다.</td>
+</tr>
+<tr>
+<td>Y0489</td>
+<td>부정 → 긍정</td>
+<td>rarely의 −0.108보다 good의 +0.673이 컸다. ‘드물게 좋은’이라는 제한을 놓쳤다.</td>
+</tr>
+<tr>
+<td>Y0829</td>
+<td>부정 → 긍정</td>
+<td>at best는 ‘기껏해야’라는 한정 표현이다. at을 제거하고 best만 +0.335로 반영했다.</td>
+</tr>
+<tr>
+<td>Y0740</td>
+<td>긍정 → 부정</td>
+<td>불평할 일이 없었다는 말에서 complain을 몰라 never의 −0.724가 남았다.</td>
+</tr>
+<tr>
+<td>Y0440</td>
+<td>긍정 → 부정</td>
+<td>not이 수식하는 대상은 familiar다. 추천 문구 check it out까지 부정으로 처리했다.</td>
+</tr>
+<tr>
+<td>Y0719</td>
+<td>긍정 → 부정</td>
+<td>빠져들었다는 뜻의 hooked가 미등록이라 after와 bite 등의 음수 기여만 남았다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>후속 실험에서는 검증 세트를 따로 두고 연속 단어 쌍으로 부정 범위를 보존하는 방식과 희귀 어휘 보완 방식을 나누어 비교할 수 있다.</p>
+<p><strong>데이터 출처</strong>  D. Kotzias (2015), <a href="https://doi.org/10.24432/C57604">Sentiment Labelled Sentences</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Kotzias 외, <a href="https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences">From Group to Individual Labels Using Deep Features</a>, KDD 2015. Yelp 부분에서 중복, 이름 후보, 숫자·연락처 및 건강·가족 관련 문장을 보수적으로 걸러내고 원문 행 ID를 붙였다. <code>python prepare.py</code>가 원본 ZIP을 확인해 다시 만든다. 필터가 일반 고유명사도 제거해 표본 분포에 영향을 줄 수 있다.</p><h3 id="source-4-1">파이썬 코드</h3><details><summary>main.py</summary><pre><code>&quot;&quot;&quot;NumPy TF-IDF 검색과 분리된 80/20 분류 실험.&quot;&quot;&quot;
+
+import argparse
+import csv
+import json
+from pathlib import Path
+import re
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+STOP = frozenset(
+    &quot;the is am are was were be been being a an to of in it its i me my you your we our he she they their them his her this that those these there for at on as by and or with from so if&quot;.split()
+)
+
+
+def tokenize(text):
+    &quot;&quot;&quot;부정어는 보존하고 영어 축약형의 n&#x27;t를 분리한다.&quot;&quot;&quot;
+    text = (
+        text.lower().replace(&quot;’&quot;, &quot;&#x27;&quot;).replace(&quot;won&#x27;t&quot;, &quot;will not&quot;).replace(&quot;can&#x27;t&quot;, &quot;can not&quot;)
+    )
+    text = text.replace(&quot;n&#x27;t&quot;, &quot; not&quot;).replace(&quot;&#x27;s&quot;, &quot; &quot;)
+    return [w for w in re.findall(&quot;[a-z]+&quot;, text) if len(w) &gt; 1 and w not in STOP]
+
+
+class Tfidf:
+    def counts(self, docs):
+        matrix = np.zeros((len(docs), len(self.vocab)))
+        for i, doc in enumerate(docs):
+            for w in tokenize(doc):
+                if w in self.vocab:
+                    matrix[i, self.vocab[w]] += 1
+        return matrix
+
+    def fit(self, docs):
+        terms = sorted({w for doc in docs for w in tokenize(doc)})
+        self.vocab = {w: i for i, w in enumerate(terms)}
+        df = (self.counts(docs) &gt; 0).sum(axis=0)
+        self.idf = np.log((len(docs) + 1) / (df + 1)) + 1
+        return self
+
+    def transform(self, docs):
+        matrix = self.counts(docs) * self.idf
+        norm = np.linalg.norm(matrix, axis=1, keepdims=True)
+        return np.divide(matrix, norm, out=np.zeros_like(matrix), where=norm &gt; 0)
+
+
+def corpus():
+    with (ROOT / &quot;data/reviews.csv&quot;).open(encoding=&quot;utf8&quot;) as f:
+        rows = list(csv.DictReader(f))
+    return (
+        np.array([r[&quot;id&quot;] for r in rows]),
+        np.array([r[&quot;text&quot;] for r in rows]),
+        np.array([int(r[&quot;label&quot;]) for r in rows]),
+    )
+
+
+def search(query: str, topk: int = 5) -&gt; list[tuple[float, str, str]]:
+    &quot;&quot;&quot;L2 정규화된 문서와 질의의 내적이 코사인 유사도다.&quot;&quot;&quot;
+    if topk &lt; 1:
+        raise ValueError(&quot;topk는 양의 정수입니다.&quot;)
+    ids, docs, _ = corpus()
+    vec = Tfidf().fit(docs)
+    q = vec.transform([query])[0]
+    if not q.any():
+        return []
+    scores = vec.transform(docs) @ q
+    return [
+        (float(scores[i]), str(ids[i]), str(docs[i][:135]))
+        for i in np.argsort(-scores, kind=&quot;stable&quot;)[:topk]
+    ]
+
+
+def evaluate():
+    import matplotlib.pyplot as plt
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import (
+        accuracy_score,
+        f1_score,
+        confusion_matrix,
+        ConfusionMatrixDisplay,
+    )
+
+    ids, text, y = corpus()
+    out = ROOT / &quot;outputs&quot;
+    out.mkdir(exist_ok=True)
+    train, test = train_test_split(
+        np.arange(len(text)), test_size=0.2, stratify=y, random_state=42
+    )
+    vec = Tfidf().fit(text[train])
+    X, T = vec.transform(text[train]), vec.transform(text[test])
+    settings = dict(
+        sublinear_tf=False,
+        smooth_idf=True,
+        norm=&quot;l2&quot;,
+        lowercase=False,
+        token_pattern=None,
+        use_idf=True,
+        binary=False,
+    )
+    ref = TfidfVectorizer(tokenizer=tokenize, vocabulary=vec.vocab, **settings).fit(text[train])
+    gaps = [
+        float(np.max(np.abs(m - ref.transform(text[idx]).toarray())))
+        for m, idx in [(X, train), (T, test)]
+    ]
+    assert max(gaps) &lt;= 1e-6 and len(text) &gt;= 500
+    model = LogisticRegression(random_state=42, max_iter=1000).fit(X, y[train])
+    pred = model.predict(T)
+    cm = confusion_matrix(y[test], pred, labels=[0, 1])
+    ConfusionMatrixDisplay(cm, display_labels=[&quot;Negative&quot;, &quot;Positive&quot;]).plot(
+        cmap=&quot;Blues&quot;, colorbar=False
+    )
+    plt.title(&quot;Yelp reviews  /  held-out test&quot;)
+    plt.savefig(out / &quot;confusion.png&quot;, dpi=130, bbox_inches=&quot;tight&quot;)
+    plt.close()
+    metrics = dict(
+        n=len(y),
+        train=len(train),
+        test=len(test),
+        terms=len(vec.vocab),
+        settings=settings,
+        tokenizer=&quot;tokenize&quot;,
+        max_error=gaps,
+        accuracy=accuracy_score(y[test], pred),
+        positive_f1=f1_score(y[test], pred),
+        macro_f1=f1_score(y[test], pred, average=&quot;macro&quot;),
+        confusion=cm.tolist(),
+        intercept=float(model.intercept_[0]),
+    )
+    log = json.dumps(metrics, indent=2)
+    (out / &quot;validation.json&quot;).write_text(log, encoding=&quot;utf8&quot;)
+    print(log)
+    with (out / &quot;errors.csv&quot;).open(&quot;w&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        writer = csv.writer(f)
+        writer.writerow([&quot;id&quot;, &quot;truth&quot;, &quot;pred&quot;, &quot;text&quot;, &quot;token_logit_terms&quot;, &quot;unknown&quot;])
+        for j in np.flatnonzero(pred != y[test]):
+            i = test[j]
+            contrib = T[j] * model.coef_[0]
+            words = set(tokenize(text[i]))
+            impact = {
+                w: round(float(contrib[vec.vocab[w]]), 3)
+                for w in sorted(words &amp; vec.vocab.keys())
+            }
+            writer.writerow(
+                [ids[i], y[i], pred[j], text[i], impact, sorted(words - vec.vocab.keys())]
+            )
+
+
+if __name__ == &quot;__main__&quot;:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--query&quot;, default=&quot;good food service&quot;)
+    parser.add_argument(&quot;--topk&quot;, type=int, default=5)
+    parser.add_argument(&quot;--evaluate&quot;, action=&quot;store_true&quot;)
+    args = parser.parse_args()
+    if args.evaluate:
+        evaluate()
+    found = search(args.query, args.topk)
+    if not found:
+        print(&quot;검색 가능한 단어가 없습니다.&quot;)
+    for score, key, snippet in found:
+        print(f&quot;{score:.5f}  {key}  {snippet}&quot;)
+</code></pre></details><details><summary>prepare.py</summary><pre><code>&quot;&quot;&quot;공개 UCI Yelp 문장 중 익명 텍스트만 남기고 중복을 정리한다.&quot;&quot;&quot;
+
+import csv
+import hashlib
+from io import BytesIO
+from pathlib import Path
+import re
+import sys
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+URL = &quot;https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip&quot;
+DIGEST = &quot;afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343&quot;
+# 문장 중간 대문자 단어, 숫자, 연락처, 건강·가족 관련 서술을 보수적으로 제외한다.
+RISK = re.compile(
+    r&quot;illness|sick|hospital|diabet|allerg|gluten|poison|diseas|surgery|pain|vomit|vegan|stomach|puke|medic|diet|wife|husband|daughter|children|kid|grand|mom|dad|died|death|doctor|suffer|flu |autis|brother|sister|pregnan|hair|server named|blood|health|nause|diarr|my son|weight|heart|migraine|lactose|https?|www\.|@|\d&quot;,
+    re.I,
+)
+
+
+def prepare(raw):
+    if hashlib.sha256(raw).hexdigest() != DIGEST:
+        raise ValueError(&quot;UCI 원본이 변경되었습니다. 출처와 필터를 확인하세요.&quot;)
+    lines = (
+        ZipFile(BytesIO(raw))
+        .read(&quot;sentiment labelled sentences/yelp_labelled.txt&quot;)
+        .decode()
+        .splitlines()
+    )
+    seen = set()
+    out = Path(__file__).parent / &quot;data/reviews.csv&quot;
+    out.parent.mkdir(exist_ok=True)
+    with out.open(&quot;w&quot;, encoding=&quot;utf8&quot;, newline=&quot;&quot;) as file:
+        writer = csv.writer(file)
+        writer.writerow([&quot;id&quot;, &quot;text&quot;, &quot;label&quot;])
+        for i, line in enumerate(lines, 1):
+            text, label = line.split(&quot;\t&quot;)
+            key = re.sub(&quot;[^a-z]&quot;, &quot;&quot;, text.lower())
+            if (
+                RISK.search(text)
+                or re.search(&quot;[A-Z][a-z]+&quot;, text[1:])
+                or not key
+                or key in seen
+            ):
+                continue
+            seen.add(key)
+            writer.writerow([f&quot;Y{i:04}&quot;, text, label])
+    print(len(seen))
+
+
+if __name__ == &quot;__main__&quot;:
+    prepare(
+        Path(sys.argv[1]).read_bytes() if len(sys.argv) &gt; 1 else urlopen(URL, timeout=30).read()
+    )
+</code></pre></details><details><summary>test_search.py</summary><pre><code>&quot;&quot;&quot;검색 동점, 미등록어, 중복 빈도 및 분류 누수 방지 검사.&quot;&quot;&quot;
+import unittest
+import numpy as np
+from main import tokenize, Tfidf, search
+
+
+class SearchTests(unittest.TestCase):
+    def test_negation(self):
+        self.assertEqual(tokenize(&quot;The food wasn&#x27;t good!&quot;), [&quot;food&quot;, &quot;not&quot;, &quot;good&quot;])
+
+    def test_train_vocabulary(self):
+        v = Tfidf().fit([&quot;good food food&quot;, &quot;good service&quot;])
+        self.assertAlmostEqual(v.idf[v.vocab[&quot;food&quot;]], 1 + np.log(3 / 2))
+        self.assertEqual(v.counts([&quot;food food&quot;])[0, v.vocab[&quot;food&quot;]], 2)
+        x = v.transform([&quot;service&quot;, &quot;unknown&quot;, &quot;the&quot;])
+        np.testing.assert_allclose(np.linalg.norm(x, axis=1), [1, 0, 0])
+        self.assertNotIn(&quot;unknown&quot;, v.vocab)
+
+    def test_topk(self):
+        result = search(&quot;good food service&quot;)
+        self.assertEqual(len(result), 5)
+        self.assertEqual(result[0][1], &quot;Y0690&quot;)
+        self.assertTrue(all(a[0] &gt;= b[0] for a, b in zip(result, result[1:])))
+        self.assertEqual(search(&quot;the&quot;), [])
+        with self.assertRaises(ValueError):
+            search(&quot;food&quot;, 0)
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre></details></section></article></main>
+    <footer class="wrap"><a href="#home">맨 위로 ↑</a>코디세이 AI 심화 학습 &nbsp; · &nbsp; <a style="float:none" href="https://usr.codyssey.kr/learning/learningMap?projectNo=136002">학습 지도</a></footer>
+    <dialog id="zoom"><button id="dismiss">닫기 ×</button><img id="large" alt=""></dialog>
+    <script type="application/json" id="data">{"reviews": [["Y0002", "Crust is not good."], ["Y0003", "Not tasty and the texture was just nasty."], ["Y0005", "The selection on the menu was great and so were the prices."], ["Y0006", "Now I am getting angry and I want my damn pho."], ["Y0007", "Honeslty it didn't taste THAT fresh.)"], ["Y0008", "The potatoes were like rubber and you could tell they had been made up ahead of time being kept under a warmer."], ["Y0009", "The fries were great too."], ["Y0010", "A great touch."], ["Y0011", "Service was very prompt."], ["Y0012", "Would not go back."], ["Y0013", "The cashier had no care what so ever on what I had to say it still ended up being wayyy overpriced."], ["Y0016", "I was shocked because no signs indicate cash only."], ["Y0017", "Highly recommended."], ["Y0018", "Waitress was a little slow in service."], ["Y0020", "did not like at all."], ["Y0022", "The food, amazing."], ["Y0023", "Service is also cute."], ["Y0025", "So they performed."], ["Y0026", "That's right....the red velvet cake.....ohhh this stuff is so good."], ["Y0030", "The worst was the salmon sashimi."], ["Y0032", "This was like the final blow!"], ["Y0033", "I found this place by accident and I could not be happier."], ["Y0034", "seems like a good quick place to grab a bite of some familiar pub food, but do yourself a favor and look elsewhere."], ["Y0035", "Overall, I like this place a lot."], ["Y0036", "The only redeeming quality of the restaurant was that it was very inexpensive."], ["Y0037", "Ample portions and good prices."], ["Y0038", "Poor service, the waiter made me feel like I was stupid every time he came to the table."], ["Y0040", "Service sucks."], ["Y0041", "The shrimp tender and moist."], ["Y0042", "There is not a deal good enough that would drag me into that establishment again."], ["Y0044", "On a positive note, our server was very attentive and provided great service."], ["Y0045", "Frozen pucks of disgust, with some of the worst people behind the register."], ["Y0046", "The only thing I did like was the prime rib and dessert section."], ["Y0047", "It's too bad the food is so damn generic."], ["Y0048", "The burger is good beef, cooked just right."], ["Y0051", "We ordered the duck rare and it was pink and tender on the inside with a nice char on the outside."], ["Y0053", "Their chow mein is so good!"], ["Y0054", "They have horrible attitudes towards customers, and talk down to each one when customers don't enjoy their food."], ["Y0055", "The portion was huge!"], ["Y0056", "Loved it...friendly servers, great food, wonderful and imaginative menu."], ["Y0059", "The salad had just the right amount of sauce to not over power the scallop, which was perfectly cooked."], ["Y0060", "The ripped banana was not only ripped, but petrified and tasteless."], ["Y0062", "This place receives stars for their APPETIZERS!!!"], ["Y0063", "The cocktails are all handmade and delicious."], ["Y0064", "We'd definitely go back here again."], ["Y0065", "We are so glad we found this place."], ["Y0066", "Great food and service, huge portions and they give a military discount."], ["Y0068", "Update.....went back for a second time and it was still just as amazing"], ["Y0069", "We got the food and apparently they have never heard of salt and the batter on the fish was chewy."], ["Y0070", "A great way to finish a great."], ["Y0073", "The service was meh."], ["Y0076", "The scallop dish is quite appalling for value as well."], ["Y0078", "The sweet potato fries were very good and seasoned well."], ["Y0079", "Today is the second time I've been to their lunch buffet and it was pretty good."], ["Y0081", "Coming here is like experiencing an underwhelming relationship where both parties can't wait for the other person to ask to break up."], ["Y0083", "The turkey and roast beef were bland."], ["Y0084", "This place has it!"], ["Y0085", "The pan cakes everyone are raving about taste like a sugary disaster tailored to the palate of a six year old."], ["Y0087", "The poor batter to meat ratio made the chicken tenders very unsatisfying."], ["Y0088", "All I have to say is the food was amazing!!!"], ["Y0089", "Omelets are to die for!"], ["Y0090", "Everything was fresh and delicious!"], ["Y0091", "In summary, this was a largely disappointing dining experience."], ["Y0092", "It's like a really sexy party in your mouth, where you're outrageously flirting with the hottest person at the party."], ["Y0094", "Best breakfast buffet!!!"], ["Y0095", "say bye bye to your tip lady!"], ["Y0096", "We'll never go again."], ["Y0097", "Will be back again!"], ["Y0098", "Food arrived quickly!"], ["Y0099", "It was not good."], ["Y0100", "On the up side, their cafe serves really good food."], ["Y0102", "The only good thing was our waiter, he was very helpful and kept the bloddy mary's coming."], ["Y0104", "I LOVED their mussels cooked in this wine reduction, the duck was tender, and their potato dishes were delicious."], ["Y0105", "This is one of the better buffets that I have been to."], ["Y0107", "The food was delicious, our bartender was attentive and personable AND we got a great deal!"], ["Y0108", "The ambience is wonderful and there is music playing."], ["Y0109", "Will go back next trip out."], ["Y0110", "Sooooo good!!"], ["Y0114", "Nice, spicy and tender."], ["Y0115", "Good prices."], ["Y0116", "Check it out."], ["Y0117", "It was pretty gross!"], ["Y0118", "I've had better atmosphere."], ["Y0119", "Kind of hard to mess up a steak but they did."], ["Y0120", "Although I very much liked the look and sound of this place, the actual experience was a bit disappointing."], ["Y0122", "Worst service to boot, but that is the least of their worries."], ["Y0123", "Service was fine and the waitress was friendly."], ["Y0124", "The guys all had steaks, and our steak loving son who has had steak at the best and worst places said it was the best steak he's ever eaten."], ["Y0125", "We thought you'd have to venture further away to get good sushi, but this place really hit the spot that night."], ["Y0126", "Host staff were, for lack of a better word, BITCHES!"], ["Y0128", "Phenomenal food, service and ambiance."], ["Y0129", "I wouldn't return."], ["Y0131", "This place is way too overpriced for mediocre food."], ["Y0132", "Penne vodka excellent!"], ["Y0133", "They have a good selection of food including a massive meatloaf sandwich, a crispy chicken wrap, a delish tuna melt and some tasty burgers."], ["Y0134", "The management is rude."], ["Y0137", "I had a seriously solid breakfast here."], ["Y0140", "My drink was never empty and he made some really great menu suggestions."], ["Y0141", "Don't do it!!!!"], ["Y0142", "The waiter wasn't helpful or friendly and rarely checked on us."], ["Y0144", "And the red curry had so much bamboo shoots and wasn't very tasty to me."], ["Y0145", "Nice blanket of moz over top but i feel like this was done to cover up the subpar food."], ["Y0146", "The bathrooms are clean and the place itself is well decorated."], ["Y0147", "The menu is always changing, food quality is going down & service is extremely slow."], ["Y0150", "We watched our waiter pay a lot more attention to other tables and ignore us."], ["Y0151", "My fiancé and I came in the middle of the day and we were greeted and seated right away."], ["Y0153", "We waited for forty five minutes in vain."], ["Y0154", "Crostini that came with the salad was stale."], ["Y0156", "the staff is friendly and the joint is always clean."], ["Y0157", "this was a different cut than the piece the other day but still wonderful and tender s well as well flavored."], ["Y0159", "this place is good."], ["Y0160", "Unfortunately, we must have hit the bakery on leftover day because everything we ordered was STALE."], ["Y0161", "I came back today since they relocated and still not impressed."], ["Y0162", "I was seated immediately."], ["Y0163", "Their menu is diverse, and reasonably priced."], ["Y0164", "Avoid at all cost!"], ["Y0165", "Restaurant is always full but never a wait."], ["Y0166", "DELICIOUS!!"], ["Y0168", "So don't go there if you are looking for good food..."], ["Y0169", "I've never been treated so bad."], ["Y0170", "Bacon is hella salty."], ["Y0171", "We also ordered the spinach and avocado salad; the ingredients were sad and the dressing literally had zero taste."], ["Y0173", "The waitresses are very friendly."], ["Y0176", "Perhaps I caught them on an off night judging by the other reviews, but I'm not inspired to go back."], ["Y0177", "The service here leaves a lot to be desired."], ["Y0178", "The atmosphere is modern and hip, while maintaining a touch of coziness."], ["Y0179", "Not a weekly haunt, but definitely a place to come back to every once in a while."], ["Y0181", "The burger had absolutely no flavor - the meat itself was totally bland, the burger was overcooked and there was no charcoal flavor."], ["Y0183", "I dressed up to be treated so rudely!"], ["Y0184", "It was probably dirt."], ["Y0187", "The food sucked, which we expected but it sucked more than we could have imagined."], ["Y0188", "Interesting decor."], ["Y0189", "What I really like there is the crepe station."], ["Y0190", "Also were served hot bread and butter, and home made potato chips with bacon bits on top....very original and very good."], ["Y0191", "you can watch them preparing the delicious food!)"], ["Y0192", "Both of the egg rolls were fantastic."], ["Y0193", "When my order arrived, one of the gyros was missing."], ["Y0194", "I had a salad with the wings, and some ice cream for dessert and left feeling quite satisfied."], ["Y0198", "I've never been more insulted or felt disrespected."], ["Y0199", "Very friendly staff."], ["Y0200", "It is worth the drive."], ["Y0201", "I had heard good things about this place, but it exceeding every hope I could have dreamed of."], ["Y0202", "Food was great and so was the serivce!"], ["Y0203", "The warm beer didn't help."], ["Y0204", "Great brunch spot."], ["Y0205", "Service is friendly and inviting."], ["Y0206", "Very good lunch spot."], ["Y0208", "The WORST EXPERIENCE EVER."], ["Y0209", "Must have been an off night at this place."], ["Y0210", "The sides are delish - mixed mushrooms, yukon gold puree, white corn - beateous."], ["Y0213", "My friend loved the salmon tartar."], ["Y0214", "Won't go back."], ["Y0216", "Waitress was good though!"], ["Y0217", "Soggy and not good."], ["Y0219", "Which are small and not worth the price."], ["Y0220", "- the food is rich so order accordingly."], ["Y0221", "The shower area is outside so you can only rinse, not take a full shower, unless you don't mind being nude for everyone to see!"], ["Y0222", "The service was a bit lacking."], ["Y0224", "Hopefully this bodes for them going out of business and someone who can cook can come in."], ["Y0225", "It was either too cold, not enough flavor or just bad."], ["Y0226", "I loved the bacon wrapped dates."], ["Y0227", "This is an unbelievable BARGAIN!"], ["Y0229", "As for the \"mains,\" also uninspired."], ["Y0230", "This is the place where I first had pho and it was amazing!!"], ["Y0231", "This wonderful experience made this place a must-stop whenever we are in town again."], ["Y0232", "If the food isn't bad enough for you, then enjoy dealing with the world's worst/annoying drunk people."], ["Y0233", "Very very fun chef."], ["Y0235", "Great place to have a couple drinks and watch any and all sporting events as the walls are covered with TV's."], ["Y0236", "If it were possible to give them zero stars, they'd have it."], ["Y0237", "The descriptions said \"yum yum sauce\" and another said \"eel sauce\", yet another said \"spicy mayo\"...well NONE of the rolls had sauces on them."], ["Y0240", "Everyone is very attentive, providing excellent customer service."], ["Y0241", "Horrible - don't waste your time and money."], ["Y0242", "Now this dish was quite flavourful."], ["Y0243", "By this time our side of the restaurant was almost empty so there was no excuse."], ["Y0245", "like the other reviewer said \"you couldn't pay me to eat at this place again.\""], ["Y0247", "Seriously flavorful delights, folks."], ["Y0249", "The lighting is just dark enough to set the mood."], ["Y0250", "Based on the sub-par service I received and no effort to show their gratitude for my business I won't be going back."], ["Y0251", "Owner's are really great people.!"], ["Y0252", "There is nothing privileged about working/eating there."], ["Y0254", "Overall, I don't think that I would take my parents to this place again because they made most of the similar complaints that I silently felt too."], ["Y0255", "Now the pizza itself was good the peanut sauce was very tasty."], ["Y0257", "Fantastic service here."], ["Y0258", "I as well would've given godfathers zero stars if possible."], ["Y0259", "They know how to make them here."], ["Y0260", "very tough and very short on flavor!"], ["Y0261", "I hope this place sticks around."], ["Y0263", "The restaurant atmosphere was exquisite."], ["Y0264", "Good service, very clean, and inexpensive, to boot!"], ["Y0265", "The seafood was fresh and generous in portion."], ["Y0267", "The service was not up to par, either."], ["Y0268", "Thus far, have only visited twice and the food was absolutely delicious each time."], ["Y0269", "Just as good as when I had it more than a year ago!"], ["Y0270", "For a self proclaimed coffee cafe, I was wildly disappointed."], ["Y0272", "You cant go wrong with any of the food here."], ["Y0273", "You can't beat that."], ["Y0275", "The chefs were friendly and did a good job."], ["Y0277", "I liked the patio and the service was outstanding."], ["Y0278", "The goat taco didn't skimp on the meat and wow what FLAVOR!"], ["Y0279", "I think not again"], ["Y0280", "I had the mac salad and it was pretty bland so I will not be getting that again."], ["Y0282", "Service stinks here!"], ["Y0283", "I waited and waited."], ["Y0284", "This place is not quality sushi, it is not a quality restaurant."], ["Y0285", "I would definitely recommend the wings as well as the pizza."], ["Y0289", "This place is amazing!"], ["Y0292", "Just don't know why they were so slow."], ["Y0293", "The staff is great, the food is delish, and they have an incredible beer selection."], ["Y0294", "I live in the neighborhood so I am disappointed I won't be back here, because it is a convenient location."], ["Y0295", "I didn't know pulled pork could be soooo delicious."], ["Y0296", "You get incredibly fresh fish, prepared with care."], ["Y0298", "I love the fact that everything on their menu is worth it."], ["Y0299", "Never again will I be dining at this place!"], ["Y0300", "The food was excellent and service was very good."], ["Y0301", "Good beer & drink selection and good food selection."], ["Y0302", "Please stay away from the shrimp stir fried noodles."], ["Y0304", "Food was really boring."], ["Y0306", "This greedy corporation will NEVER see another dime from me!"], ["Y0307", "Will never, ever go back."], ["Y0308", "As much as I'd like to go back, I can't get passed the atrocious service and will never return."], ["Y0309", "In the summer, you can dine in a charming outdoor patio - so very delightful."], ["Y0310", "I did not expect this to be so good!"], ["Y0311", "Fantastic food!"], ["Y0313", "The food was very good."], ["Y0314", "Never going back."], ["Y0315", "Great food for the price, which is very high quality and house made."], ["Y0316", "The bus boy on the other hand was so rude."], ["Y0317", "By this point, my friends and I had basically figured out this place was a joke and didn't mind making it publicly and loudly known."], ["Y0318", "Back to good BBQ, lighter fare, reasonable pricing and tell the public they are back to the old ways."], ["Y0320", "All the bread is made in-house!"], ["Y0321", "The only downside is the service."], ["Y0322", "Also, the fries are without a doubt the worst fries I've ever had."], ["Y0323", "Service was exceptional and food was a good as all the reviews."], ["Y0324", "A couple of months later, I returned and had an amazing meal."], ["Y0325", "Favorite place in town for shawarrrrrrma!!!!!!"], ["Y0326", "The black eyed peas and sweet potatoes... UNREAL!"], ["Y0327", "You won't be disappointed."], ["Y0328", "They could serve it with just the vinaigrette and it may make for a better overall dish, but it was still very good."], ["Y0332", "Both of them were truly unbelievably good, and I am so glad we went back."], ["Y0333", "We had fantastic service, and were pleased by the atmosphere."], ["Y0334", "Everything was gross."], ["Y0335", "I love this place."], ["Y0336", "Great service and food."], ["Y0339", "OMG, the food was delicioso!"], ["Y0340", "There is nothing authentic about this place."], ["Y0341", "the spaghetti is nothing special whatsoever."], ["Y0342", "Of all the dishes, the salmon was the best, but all were great."], ["Y0346", "Pretty good beer selection too."], ["Y0350", "I have eaten here multiple times, and each time the food was delicious."], ["Y0351", "We sat another ten minutes and finally gave up and left."], ["Y0352", "He was terrible!"], ["Y0353", "Everyone is treated equally special."], ["Y0355", "It was delicious!!!"], ["Y0356", "On the good side, the staff was genuinely pleasant and enthusiastic - a real treat."], ["Y0358", "As always the evening was wonderful and the food delicious!"], ["Y0359", "Best fish I've ever had in my life!"], ["Y0361", "The buffet is small and all the food they offered was BLAND."], ["Y0363", "Pretty cool I would say."], ["Y0364", "Definitely a turn off for me & i doubt I'll be back unless someone else is buying."], ["Y0365", "Server did a great job handling our large rowdy table."], ["Y0366", "I find wasting food to be despicable, but this just wasn't food."], ["Y0369", "The staff are great, the ambiance is great."], ["Y0372", "They dropped more than the ball."], ["Y0373", "The dining space is tiny, but elegantly decorated and comfortable."], ["Y0375", "And the beans and rice were mediocre at best."], ["Y0376", "Best tacos in town by far!!"], ["Y0377", "I took back my money and got outta there."], ["Y0378", "In an interesting part of town, this place is amazing."], ["Y0379", "RUDE & INCONSIDERATE MANAGEMENT."], ["Y0381", "I won't be back."], ["Y0382", "They have great dinners."], ["Y0384", "The food was terrible."], ["Y0385", "WILL NEVER EVER GO BACK AND HAVE TOLD MANY PEOPLE WHAT HAD HAPPENED."], ["Y0386", "I don't recommend unless your car breaks down in front of it and you are starving."], ["Y0389", "This is a disgrace."], ["Y0390", "Def coming back to bowl next time"], ["Y0392", "I will continue to come here on ladies night andddd date night ... highly recommend this place to anyone who is in the area (;"], ["Y0393", "I have been here several times in the past, and the experience has always been great."], ["Y0396", "To summarize... the food was incredible, nay, transcendant... but nothing brings me joy quite like the memory of the pneumatic condiment dispenser."], ["Y0399", "Service is perfect and the family atmosphere is nice to see."], ["Y0400", "Cooked to perfection and the service was impeccable."], ["Y0401", "This one is simply a disappointment."], ["Y0403", "I don't have to be an accountant to know I'm getting screwed!"], ["Y0406", "Left very frustrated."], ["Y0407", "I'll definitely be in soon again."], ["Y0408", "Food was really good and I got full petty fast."], ["Y0409", "Service was fantastic."], ["Y0410", "TOTAL WASTE OF TIME."], ["Y0411", "I don't know what kind it is but they have the best iced tea."], ["Y0412", "Come hungry, leave happy and stuffed!"], ["Y0413", "For service, I give them no stars."], ["Y0414", "I can assure you that you won't be disappointed."], ["Y0415", "I can take a little bad service but the food sucks."], ["Y0416", "Gave up trying to eat any of the crust (teeth still sore)."], ["Y0417", "But now I was completely grossed out."], ["Y0418", "I really enjoyed eating here."], ["Y0419", "First time going but I think I will quickly become a regular."], ["Y0420", "Our server was very nice, and even though he looked a little overwhelmed with all of our needs, he stayed professional and friendly until the end."], ["Y0421", "From what my dinner companions told me...everything was very fresh with nice texture and taste."], ["Y0422", "On the ground, right next to our table was a large, smeared, been-stepped-in-and-tracked-everywhere pile of green bird poop."], ["Y0423", "Furthermore, you can't even find hours of operation on the website!"], ["Y0425", "What a mistake that was!"], ["Y0426", "No complaints!"], ["Y0427", "This is some seriously good pizza and I'm an expert/connisseur on the topic."], ["Y0428", "Waiter was a jerk."], ["Y0430", "These are the nicest restaurant owners I've ever come across."], ["Y0431", "I never come again."], ["Y0432", "We loved the biscuits!!!"], ["Y0433", "Service is quick and friendly."], ["Y0435", "So absolutley fantastic."], ["Y0437", "definitely will come back here again."], ["Y0439", "Wow very spicy but delicious."], ["Y0440", "If you're not familiar, check it out."], ["Y0441", "I'll take my business dinner dollars elsewhere."], ["Y0442", "I'd love to go back."], ["Y0443", "Anyway, this FS restaurant has a wonderful breakfast/lunch."], ["Y0444", "Nothing special."], ["Y0445", "Each day of the week they have a different deal and it's all so delicious!"], ["Y0446", "Not to mention the combination of pears, almonds and bacon is a big winner!"], ["Y0447", "Will not be back."], ["Y0448", "Sauce was tasteless."], ["Y0449", "The food is delicious and just spicy enough, so be sure to ask for spicier if you prefer it that way."], ["Y0450", "My ribeye steak was cooked perfectly and had great mesquite flavor."], ["Y0451", "I don't think we'll be going back anytime soon."], ["Y0452", "Food was so gooodd."], ["Y0453", "I am far from a sushi connoisseur but I can definitely tell the difference between good food and bad food and this was certainly bad food."], ["Y0454", "I was so insulted."], ["Y0456", "The chicken wings contained the driest chicken meat I have ever eaten."], ["Y0457", "The food was very good and I enjoyed every mouthful, an enjoyable relaxed venue for couples small family groups etc."], ["Y0458", "Nargile - I think you are great."], ["Y0459", "Best tater tots in the southwest."], ["Y0460", "We loved the place."], ["Y0462", "The vanilla ice cream was creamy and smooth while the profiterole (choux) pastry was fresh enough."], ["Y0463", "Im in AZ all the time and now have my new spot."], ["Y0464", "The manager was the worst."], ["Y0465", "The inside is really quite nice and very clean."], ["Y0466", "The food was outstanding and the prices were very reasonable."], ["Y0469", "Love the margaritas, too!"], ["Y0471", "Very good, though!"], ["Y0472", "The one down note is the ventilation could use some upgrading."], ["Y0473", "Great pork sandwich."], ["Y0474", "Don't waste your time here."], ["Y0476", "Third, the cheese on my friend's burger was cold."], ["Y0477", "We enjoy their pizza and brunch."], ["Y0478", "The steaks are all well trimmed and also perfectly cooked."], ["Y0480", "I LOVED it!"], ["Y0481", "We asked for the bill to leave without eating and they didn't bring that either."], ["Y0483", "Seafood was limited to boiled shrimp and crab legs but the crab legs definitely did not taste fresh."], ["Y0484", "The selection of food was not the best."], ["Y0485", "Delicious and I will absolutely be back!"], ["Y0486", "This isn't a small family restaurant, this is a fine dining establishment."], ["Y0487", "They had a toro tartare with a cavier that was extraordinary and I liked the thinly sliced wagyu with white truffle."], ["Y0488", "I dont think I will be back for a very long time."], ["Y0489", "It was attached to a gas station, and that is rarely a good sign."], ["Y0490", "How awesome is that."], ["Y0491", "I will be back many times soon."], ["Y0492", "The menu had so much good stuff on it i could not decide!"], ["Y0495", "Their daily specials are always a hit with my group."], ["Y0496", "And then tragedy struck."], ["Y0497", "The pancake was also really good and pretty large at that."], ["Y0498", "This was my first crawfish experience, and it was delicious!"], ["Y0499", "Their monster chicken fried steak and eggs is my all time favorite."], ["Y0500", "Waitress was sweet and funny."], ["Y0502", "I'd rather eat airline food, seriously."], ["Y0503", "Cant say enough good things about this place."], ["Y0504", "The ambiance was incredible."], ["Y0505", "The waitress and manager are so friendly."], ["Y0506", "I would not recommend this place."], ["Y0508", "My gyro was basically lettuce only."], ["Y0509", "Terrible service!"], ["Y0510", "Thoroughly disappointed!"], ["Y0511", "I don't each much pasta, but I love the homemade /hand made pastas and thin pizzas here."], ["Y0512", "Give it a try, you will be happy you did."], ["Y0513", "By far the BEST cheesecurds we have ever had!"], ["Y0514", "Reasonably priced also!"], ["Y0515", "Everything was perfect the night we were in."], ["Y0516", "The food is very good for your typical bar food."], ["Y0517", "it was a drive to get there."], ["Y0518", "At first glance it is a lovely bakery cafe - nice ambiance, clean, friendly staff."], ["Y0519", "Anyway, I do not think i will go back there."], ["Y0520", "Point your finger at any item on the menu, order it and you won't be disappointed."], ["Y0521", "Oh this is such a thing of beauty, this restaurant."], ["Y0522", "If you haven't gone here GO NOW!"], ["Y0524", "first time there and might just be the last."], ["Y0525", "Those burgers were amazing."], ["Y0527", "And it was way to expensive."], ["Y0528", "Be sure to order dessert, even if you need to pack it to-go - the tiramisu and cannoli are both to die for."], ["Y0529", "This was my first time and I can't wait until the next."], ["Y0530", "The bartender was also nice."], ["Y0531", "Everything was good and tasty!"], ["Y0532", "This place is two thumbs up....way up."], ["Y0535", "Terrible management."], ["Y0537", "If there were zero stars I would give it zero stars."], ["Y0538", "Great steak, great sides, great wine, amazing desserts."], ["Y0539", "Worst martini ever!"], ["Y0540", "The steak and the shrimp are in my opinion the best entrees at GC."], ["Y0541", "I had the opportunity today to sample your amazing pizzas!"], ["Y0543", "The yellowtail carpaccio was melt in your mouth fresh."], ["Y0544", "I won't try going back there even if it's empty."], ["Y0547", "Last night was my second time dining here and I was so happy I decided to go back!"], ["Y0548", "not even a \"hello, we will be right with you.\""], ["Y0549", "The desserts were a bit strange."], ["Y0551", "I really do recommend this place, you can go wrong with this donut place!"], ["Y0552", "Nice ambiance."], ["Y0553", "I would recommend saving room for this!"], ["Y0554", "I guess maybe we went on an off night but it was disgraceful."], ["Y0555", "However, my recent experience at this particular location was not so good."], ["Y0556", "I know this is not like the other restaurants at all, something is very off here!"], ["Y0557", "AVOID THIS ESTABLISHMENT!"], ["Y0559", "All of the tapas dishes were delicious!"], ["Y0562", "After two I felt disgusting."], ["Y0563", "A good time!"], ["Y0564", "I believe that this place is a great stop for those with a huge belly and hankering for sushi."], ["Y0565", "Generous portions and great taste."], ["Y0566", "I will never go back to this place and will never ever recommended this place to anyone!"], ["Y0568", "Food was delicious!"], ["Y0569", "AN HOUR... seriously?"], ["Y0570", "I consider this theft."], ["Y0572", "We recently witnessed her poor quality of management towards other guests as well."], ["Y0573", "Waited and waited and waited."], ["Y0574", "He also came back to check on us regularly, excellent service."], ["Y0575", "Our server was super nice and checked on us many times."], ["Y0576", "The pizza tasted old, super chewy in not a good way."], ["Y0577", "I swung in to give them a try but was deeply disappointed."], ["Y0578", "Service was good and the company was better!"], ["Y0579", "The staff are also very friendly and efficient."], ["Y0580", "As for the service: I'm a fan, because it's quick and you're being served by some nice folks."], ["Y0581", "Boy was that sucker dry!!."], ["Y0582", "Over rated."], ["Y0586", "Great food and great service in a clean and friendly setting."], ["Y0587", "All in all, I can assure you I'll be back."], ["Y0588", "I hate those things as much as cheap quality black olives."], ["Y0591", "Great place fo take out or eat in."], ["Y0594", "It was extremely \"crumby\" and pretty tasteless."], ["Y0595", "It was a pale color instead of nice and char and has NO flavor."], ["Y0596", "The croutons also taste homemade which is an extra plus."], ["Y0597", "I got home to see the driest damn wings ever!"], ["Y0600", "Not good for the money."], ["Y0603", "They also have the best cheese crisp in town."], ["Y0604", "Good value, great food, great service."], ["Y0605", "Couldn't ask for a more satisfying meal."], ["Y0606", "The food is good."], ["Y0607", "It was awesome."], ["Y0608", "I just wanted to leave."], ["Y0610", "I will not be eating there again."], ["Y0611", "!....THE OWNERS REALLY REALLY need to quit being soooooo cheap let them wrap my freaking sandwich in two papers not one!"], ["Y0612", "I checked out this place a couple years ago and was not impressed."], ["Y0613", "The chicken I got was definitely reheated and was only ok, the wedges were cold and soggy."], ["Y0614", "Sorry, I will not be getting food from here anytime soon :("], ["Y0615", "An absolute must visit!"], ["Y0616", "The cow tongue and cheek tacos are amazing."], ["Y0619", "They really want to make your experience a good one."], ["Y0620", "I will not return."], ["Y0622", "Very disappointing!!!"], ["Y0623", "The grilled chicken was so tender and yellow from the saffron seasoning."], ["Y0624", "a drive thru means you do not want to wait around for half an hour for your food, but somehow when we end up going here they make us wait and wait."], ["Y0625", "Pretty awesome place."], ["Y0626", "Ambience is perfect."], ["Y0627", "Best of luck to the rude and non-customer service focused new management."], ["Y0629", "I asked multiple times for the wine list and after some time of being ignored I went to the hostess and got one myself."], ["Y0630", "The staff is always super friendly and helpful, which is especially cool when you bring two small boys and a baby!"], ["Y0631", "Four stars for the food & the guy in the blue shirt for his great vibe & still letting us in to eat !"], ["Y0632", "The roast beef sandwich tasted really good!"], ["Y0635", "Ordered burger rare came in we'll done."], ["Y0636", "We were promptly greeted and seated."], ["Y0637", "Tried to go here for lunch and it was a madhouse."], ["Y0638", "I was proven dead wrong by this sushi bar, not only because the quality is great, but the service is fast and the food, impeccable."], ["Y0639", "After waiting an hour and being seated, I was not in the greatest of moods."], ["Y0640", "This is a good joint."], ["Y0642", "I'm not eating here!"], ["Y0643", "Our waiter was very attentive, friendly, and informative."], ["Y0644", "Maybe if they weren't cold they would have been somewhat edible."], ["Y0645", "This place has a lot of promise but fails to deliver."], ["Y0647", "What a mistake."], ["Y0648", "Food was average at best."], ["Y0649", "Great food."], ["Y0650", "We won't be going back anytime soon!"], ["Y0652", "Great place to relax and have an awesome burger and beer."], ["Y0653", "It is PERFECT for a sit-down family meal or get together with a few friends."], ["Y0654", "Not much flavor to them, and very poorly constructed."], ["Y0655", "The patio seating was very comfortable."], ["Y0656", "The fried rice was dry as well."], ["Y0659", "It was just not a fun experience."], ["Y0660", "The atmosphere was great with a lovely duo of violinists playing songs we requested."], ["Y0662", "Very convenient, since we were staying at the MGM!"], ["Y0663", "The owners are super friendly and the staff is courteous."], ["Y0664", "Both great!"], ["Y0665", "Eclectic selection."], ["Y0666", "The sweet potato tots were good but the onion rings were perfection or as close as I have had."], ["Y0667", "The staff was very attentive."], ["Y0668", "And the chef was generous with his time (even came around twice so we can take pictures with him)."], ["Y0671", "dont go here."], ["Y0672", "I promise they won't disappoint."], ["Y0673", "As a sushi lover avoid this place by all means."], ["Y0674", "What a great double cheeseburger!"], ["Y0675", "Awesome service and food."], ["Y0676", "A fantastic neighborhood gem !!!"], ["Y0677", "I can't wait to go back."], ["Y0678", "The plantains were the worst I've ever tasted."], ["Y0679", "It's a great place and I highly recommend it."], ["Y0680", "Service was slow and not attentive."], ["Y0682", "Your staff spends more time talking to themselves than me."], ["Y0685", "Damn good steak."], ["Y0686", "Total brunch fail."], ["Y0687", "Prices are very reasonable, flavors are spot on, the sauce is home made, and the slaw is not drenched in mayo."], ["Y0688", "The decor is nice, and the piano music soundtrack is pleasant."], ["Y0689", "The steak was amazing...rge fillet relleno was the best seafood plate i have ever had!"], ["Y0690", "Good food , good service ."], ["Y0691", "It was absolutely amazing."], ["Y0692", "I probably won't be back, to be honest."], ["Y0693", "will definitely be back!"], ["Y0694", "The sergeant pepper beef sandwich with auju sauce is an excellent sandwich as well."], ["Y0696", "Went for lunch - service was slow."], ["Y0697", "We had so much to say about the place before we walked in that he expected it to be amazing, but was quickly disappointed."], ["Y0698", "I was mortified."], ["Y0699", "Needless to say, we will never be back here again."], ["Y0701", "The chips that came out were dripping with grease, and mostly not edible."], ["Y0704", "Our server was very nice and attentive as were the other serving staff."], ["Y0705", "The cashier was friendly and even brought the food out to me."], ["Y0707", "The atmosphere here is fun."], ["Y0708", "Would not recommend to others."], ["Y0709", "Service is quick and even \"to go\" orders are just like we like it!"], ["Y0710", "I mean really, how do you get so famous for your fish and chips when it's so terrible!?!"], ["Y0711", "That said, our mouths and bellies were still quite pleased."], ["Y0712", "Not my thing."], ["Y0714", "If you are reading this please don't go there."], ["Y0717", "They have a really nice atmosphere."], ["Y0719", "After one bite, I was hooked."], ["Y0720", "We ordered some old classics and some new dishes after going there a few times and were sorely disappointed with everything."], ["Y0721", "Cute, quaint, simple, honest."], ["Y0722", "The chicken was deliciously seasoned and had the perfect fry on the outside and moist chicken on the inside."], ["Y0723", "The food was great as always, compliments to the chef."], ["Y0725", "Awesome selection of beer."], ["Y0726", "Great food and awesome service!"], ["Y0728", "A FLY was in my apple juice.. A FLY!!!!!!!!"], ["Y0730", "As for the service, I thought it was good."], ["Y0731", "The food was barely lukewarm, so it must have been sitting waiting for the server to bring it out to us."], ["Y0734", "Overall, I like there food and the service."], ["Y0736", "Probably never coming back, and wouldn't recommend it."], ["Y0737", "Friend's pasta -- also bad, he barely touched it."], ["Y0738", "Try them in the airport to experience some tasty food and speedy, friendly service."], ["Y0740", "Never had anything to complain about here."], ["Y0741", "The restaurant is very clean and has a family restaurant feel to it."], ["Y0742", "It was way over fried."], ["Y0743", "I'm not sure how long we stood there but it was long enough for me to begin to feel awkwardly out of place."], ["Y0744", "When I opened the sandwich, I was impressed, but not in a good way."], ["Y0746", "There was a warm feeling with the service and I felt like their guest for a special treat."], ["Y0747", "An extensive menu provides lots of options for breakfast."], ["Y0748", "I always order from the vegetarian menu during dinner, which has a wide array of options to choose from."], ["Y0749", "I have watched their prices inflate, portions get smaller and management attitudes grow rapidly!"], ["Y0750", "Wonderful lil tapas and the ambience made me feel all warm and fuzzy inside."], ["Y0751", "I got to enjoy the seafood salad, with a fabulous vinegrette."], ["Y0752", "The wontons were thin, not thick and chewy, almost melt in your mouth."], ["Y0754", "We were sat right on time and our server from the get go was FANTASTIC!"], ["Y0756", "When I'm on this side of town, this will definitely be a spot I'll hit up again!"], ["Y0758", "This is a GREAT place to eat!"], ["Y0759", "The jalapeno bacon is soooo good."], ["Y0760", "The service was poor and thats being nice."], ["Y0762", "The place was not clean and the food oh so stale!"], ["Y0763", "The chicken dishes are OK, the beef is like shoe leather."], ["Y0764", "But the service was beyond bad."], ["Y0765", "I'm so happy to be here!!!\""], ["Y0766", "Tasted like dirt."], ["Y0768", "The block was amazing."], ["Y0769", "It's close to my house, it's low-key, non-fancy, affordable prices, good food."], ["Y0771", "My sashimi was poor quality being soggy and tasteless."], ["Y0774", "What did bother me, was the slow service."], ["Y0775", "The flair bartenders are absolutely amazing!"], ["Y0776", "Their frozen margaritas are WAY too sugary for my taste."], ["Y0777", "These were so good we ordered them twice."], ["Y0779", "My girlfriend's veal was very bad."], ["Y0780", "Unfortunately, it was not good."], ["Y0781", "I had a pretty satifying experience."], ["Y0782", "Join the club and get awesome offers via email."], ["Y0783", "Perfect for someone (me) who only likes beer ice cold, or in this case, even colder."], ["Y0784", "Bland and flavorless is a good way of describing the barely tepid meat."], ["Y0785", "The chains, which I'm no fan of, beat this place easily."], ["Y0786", "The nachos are a MUST HAVE!"], ["Y0787", "We will not be coming back."], ["Y0788", "I don't have very many words to say about this place, but it does everything pretty well."], ["Y0789", "The staff is super nice and very quick even with the crazy crowds of the downtown juries, lawyers, and court staff."], ["Y0790", "Great atmosphere, friendly and fast service."], ["Y0792", "Once your food arrives it's meh."], ["Y0796", "So good I am going to have to review this place twice - once hereas a tribute to the place and once as a tribute to an event held here last night."], ["Y0797", "The chips and salsa were really good, the salsa was very fresh."], ["Y0798", "This place is great!!!!!!!!!!!!!!"], ["Y0799", "Mediocre food."], ["Y0800", "Once you get inside you'll be impressed with the place."], ["Y0801", "I'm super pissd."], ["Y0802", "And service was super friendly."], ["Y0803", "Why are these sad little vegetables so overcooked?"], ["Y0804", "This place was such a nice surprise!"], ["Y0805", "They were golden-crispy and delicious."], ["Y0806", "I had high hopes for this place since the burgers are cooked over a charcoal grill, but unfortunately the taste fell flat, way flat."], ["Y0807", "I could eat their bruschetta all day it is devine."], ["Y0808", "Not a single employee came out to see if we were OK or even needed a water refill once they finally served us our food."], ["Y0809", "Lastly, the mozzarella sticks, they were the best thing we ordered."], ["Y0810", "The first time I ever came here I had an amazing experience, I still tell people how awesome the duck was."], ["Y0811", "The server was very negligent of our needs and made us feel very unwelcome... I would not suggest this place!"], ["Y0812", "The service was terrible though."], ["Y0813", "This place is overpriced, not consistent with their boba, and it really is OVERPRICED!"], ["Y0814", "It was packed!!"], ["Y0816", "I can say that the desserts were yummy."], ["Y0818", "The seasonal fruit was fresh white peach puree."], ["Y0819", "It kept getting worse and worse so now I'm officially done."], ["Y0820", "This place should honestly be blown up."], ["Y0821", "But I definitely would not eat here again."], ["Y0822", "Do not waste your money here!"], ["Y0823", "I love that they put their food in nice plastic containers as opposed to cramming it in little paper takeout boxes."], ["Y0824", "The crêpe was delicate and thin and moist."], ["Y0825", "Awful service."], ["Y0826", "Won't ever go here again."], ["Y0827", "Food quality has been horrible."], ["Y0828", "For that price I can think of a few place I would have much rather gone."], ["Y0829", "The service here is fair at best."], ["Y0831", "Do yourself a favor and stay away from this dish."], ["Y0832", "Very poor service."], ["Y0833", "No one at the table thought the food was above average or worth the wait that we had for it."], ["Y0835", "They were excellent."], ["Y0836", "I paid the bill but did not tip because I felt the server did a terrible job."], ["Y0837", "Just had lunch here and had a great experience."], ["Y0838", "I have never had such bland food which surprised me considering the article we read focused so much on their spices and flavor."], ["Y0839", "Food is way overpriced and portions are fucking small."], ["Y0842", "The food came out at a good pace."], ["Y0843", "I ate there twice on my last visit, and especially enjoyed the salmon salad."], ["Y0845", "We could not believe how dirty the oysters were!"], ["Y0846", "This place deserves no stars."], ["Y0849", "To my disbelief, each dish qualified as the worst version of these foods I have ever tasted."], ["Y0850", "Bad day or not, I have a very low tolerance for rude customer service people, it is your job to be nice and polite, wash dishes otherwise!!"], ["Y0851", "the potatoes were great and so was the biscuit."], ["Y0852", "I probably would not go here again."], ["Y0853", "So flavorful and has just the perfect amount of heat."], ["Y0854", "The price is reasonable and the service is great."], ["Y0856", "My fella got the huevos rancheros and they didn't look too appealing."], ["Y0857", "Went in for happy hour, great list of wines."], ["Y0858", "Some may say this buffet is pricey but I think you get what you pay for and this place you are getting quite a lot!"], ["Y0859", "I probably won't be coming back here."], ["Y0860", "Worst food/service I've had in a while."], ["Y0861", "This place is pretty good, nice little vibe in the restaurant."], ["Y0862", "Talk about great customer service of course we will be back."], ["Y0864", "I love their fries and their beans."], ["Y0865", "Always a pleasure dealing with him."], ["Y0866", "They have a plethora of salads and sandwiches, and everything I've tried gets my seal of approval."], ["Y0869", "The service was great, even the manager came and helped with our table."], ["Y0870", "The feel of the dining room was more college cooking course than high class dining and the service was slow at best."], ["Y0871", "I started this review with two stars, but I'm editing it to give it only one."], ["Y0873", "All in all an excellent restaurant highlighted by great service, a unique menu, and a beautiful setting."], ["Y0874", "My boyfriend and i sat at the bar and had a completely delightful experience."], ["Y0875", "Weird vibe from owners."], ["Y0876", "There was hardly any meat."], ["Y0877", "I've had better bagels from the grocery store."], ["Y0880", "Now the burgers aren't as good, the pizza which used to be amazing is doughy and flavorless."], ["Y0881", "I found a six inch long piece of wire in my salsa."], ["Y0882", "The service was terrible, food was mediocre."], ["Y0883", "We definately enjoyed ourselves."], ["Y0886", "I had about two bites and refused to eat anymore."], ["Y0887", "The service was extremely slow."], ["Y0889", "Seriously killer hot chai latte."], ["Y0892", "Their rotating beers on tap is also a highlight of this place."], ["Y0896", "I want to first say our server was great and we had perfect service."], ["Y0897", "The pizza selections are good."], ["Y0898", "I had strawberry tea, which was good."], ["Y0899", "Highly unprofessional and rude to a loyal patron!"], ["Y0900", "Overall, a great experience."], ["Y0901", "Spend your money elsewhere."], ["Y0904", "And the drinks are WEAK, people!"], ["Y0906", "Also, I feel like the chips are bought, not made in house."], ["Y0907", "After the disappointing dinner we went elsewhere for dessert."], ["Y0908", "The chips and sals a here is amazing!!!!!!!!!!!!!!!!!!!"], ["Y0909", "We won't be returning."], ["Y0911", "I seriously cannot believe that the owner has so many unexperienced employees that all are running around like chickens with their heads cut off."], ["Y0912", "Very, very sad."], ["Y0913", "i felt insulted and disrespected, how could you talk and judge another human being like that?"], ["Y0914", "How can you call yourself a steakhouse if you can't properly cook a steak, I don't understand!"], ["Y0915", "I'm not impressed with the concept or the food."], ["Y0916", "The only thing I wasn't too crazy about was their guacamole as I don't like it puréed."], ["Y0917", "There is really nothing for me at postinos, hope your experience is better"], ["Y0919", "They brought a fresh batch of fries and I was thinking yay something warm but no!"], ["Y0921", "Needless to say, I won't be going back anytime soon."], ["Y0922", "This place is disgusting!"], ["Y0923", "Every time I eat here, I see caring teamwork to a professional degree."], ["Y0924", "The RI style calamari was a joke."], ["Y0925", "However, there was so much garlic in the fondue, it was barely edible."], ["Y0928", "It also took her forever to bring us the check when we asked for it."], ["Y0929", "We aren't ones to make a scene at restaurants but I just don't get it...definitely lost the love after this one!"], ["Y0930", "Disappointing experience."], ["Y0932", "If you want to wait for mediocre food and downright terrible service, then this is the place for you."], ["Y0934", "We won't be going back."], ["Y0935", "The place was fairly clean but the food simply wasn't worth it."], ["Y0936", "This place lacked style!!"], ["Y0938", "Don't bother coming here."], ["Y0939", "The meat was pretty dry, I had the sliced brisket and pulled pork."], ["Y0940", "The building itself seems pretty neat; the bathroom is pretty trippy, but I wouldn't eat here again."], ["Y0941", "It was equally awful."], ["Y0942", "Probably not in a hurry to go back."], ["Y0943", "very slow at seating even with reservation."], ["Y0944", "Not good by any stretch of the imagination."], ["Y0945", "The cashew cream sauce was bland and the vegetables were undercooked."], ["Y0946", "The chipolte ranch dipping sause was tasteless, seemed thin and watered down with no heat."], ["Y0947", "It was a bit too sweet, not really spicy enough, and lacked flavor."], ["Y0948", "I was VERY disappointed!!"], ["Y0949", "This place is horrible and way overpriced."], ["Y0951", "It wasn't busy at all and now we know why."], ["Y0952", "The tables outside are also dirty a lot of the time and the workers are not always friendly and helpful with the menu."], ["Y0953", "The ambiance here did not feel like a buffet setting, but more of a douchey indoor garden for tea and biscuits."], ["Y0954", "Con: spotty service."], ["Y0955", "The fries were not hot, and neither was my burger."], ["Y0956", "But then they came back cold."], ["Y0957", "Then our food came out, disappointment ensued."], ["Y0958", "The real disappointment was our waiter."], ["Y0961", "Insults, profound deuchebaggery, and had to go outside for a smoke break while serving just to solidify it."], ["Y0962", "If someone orders two tacos don't' you think it may be part of customer service to ask if it is combo or ala cart?"], ["Y0963", "She was quite disappointed although some blame needs to be placed at her door."], ["Y0964", "After all the rave reviews I couldn't wait to eat here......what a disappointment!"], ["Y0966", "It's NOT hard to make a decent hamburger."], ["Y0967", "But I don't like it."], ["Y0968", "Hell no will I go back"], ["Y0969", "We've have gotten a much better service from the pizza place next door than the services we received from this restaurant."], ["Y0970", "I don't know what the big deal is about this place, but I won't be back \"ya'all\"."], ["Y0971", "I immediately said I wanted to talk to the manager but I did not want to talk to the guy who was doing shots of fireball behind the bar."], ["Y0972", "The ambiance isn't much better."], ["Y0973", "Unfortunately, it only set us up for disapppointment with our entrees."], ["Y0974", "The food wasn't good."], ["Y0976", "What happened next was pretty....off putting."], ["Y0977", "too bad cause I know it's family owned, I really wanted to like this place."], ["Y0978", "Overpriced for what you are getting."], ["Y0981", "I have been to very few places to eat that under no circumstances would I ever return to, and this tops the list."], ["Y0982", "We started with the tuna sashimi which was brownish in color and obviously wasn't fresh."], ["Y0983", "Food was below average."], ["Y0984", "It sure does beat the nachos at the movies but I would expect a little bit more coming from a restaurant."], ["Y0988", "It lacked flavor, seemed undercooked, and dry."], ["Y0989", "It really is impressive that the place hasn't closed down."], ["Y0991", "The refried beans that came with my meal were dried out and crusty and the food was bland."], ["Y0992", "Spend your money and time some place else."], ["Y0994", "the presentation of the food was awful."], ["Y0995", "I can't tell you how disappointed I was."], ["Y0996", "I think food should have flavor and texture and both were lacking."], ["Y0997", "Appetite instantly gone."], ["Y0998", "Overall I was not impressed and would not go back."], ["Y1000", "Then, as if I hadn't wasted enough of my life there, they poured salt in the wound by drawing out the time it took to bring the check."]], "stop": ["the", "is", "am", "are", "was", "were", "be", "been", "being", "a", "an", "to", "of", "in", "it", "its", "i", "me", "my", "you", "your", "we", "our", "he", "she", "they", "their", "them", "his", "her", "this", "that", "those", "these", "there", "for", "at", "on", "as", "by", "and", "or", "with", "from", "so", "if"]}</script><script>"use strict";
+const $=id=>document.getElementById(id);
+const D=JSON.parse($('data').textContent);
+function connect(ids,fn){
+  for(const id of ids)$(id).addEventListener('input',fn);
+  fn();
+}
+if($('lr')) connect(['lr'],()=>{
+  const lr=+$('lr').value, a=1-2*lr, points=Array.from({length:13},(_,i)=>5*Math.pow(a,i));
+  const max=Math.max(...points.map(Math.abs)),y=x=>52.5-46*x/max;
+  const p=points.map((x,i)=>[10+48*i,y(x)]);
+  $('slope').innerHTML='<polyline fill="none" stroke="#058275" stroke-width="2.5" points="'+p.map(v=>v.join(',')).join(' ')+'"/>'+p.map(([u,v])=>'<circle fill="#134460" cx="'+u+'" cy="'+v+'" r="3.5"/>').join('');
+  $('lrshow').textContent=lr.toFixed(2);
+  $('gd').textContent=(lr===0?'정지':lr===.5?'한 번에 수렴':lr<1?'수렴':lr===1?'같은 거리에서 진동':'발산')+' · 12회 뒤 x = '+points[12].toFixed(4);
+  $('factor').textContent='매 단계 좌표에 '+a.toFixed(2)+'을 곱합니다. 그래프의 세로 범위는 ±'+max.toFixed(2)+'입니다.';
+});
+if($('query')){
+  const stop=new Set(D.stop);
+  const tokens=t=>(t.toLowerCase().replaceAll('’',"'").replaceAll("won't","will not").replaceAll("can't","can not").replaceAll("n't"," not").replaceAll("'s"," ").match(/[a-z]+/g)||[]).filter(w=>w.length>1&&!stop.has(w));
+  const df=new Map(),docs=D.reviews.map(([id,t])=>[id,t,tokens(t)]);
+  for (const [,,terms] of docs) for(const w of new Set(terms)) df.set(w,(df.get(w)||0)+1);
+  function vector(terms){
+    const v=new Map();
+    for (const w of terms)if(df.has(w))v.set(w,(v.get(w)||0)+1);
+    let len=0;
+    for(const [w,n] of v){
+      const val=n*(1+Math.log((docs.length+1)/(df.get(w)+1)));
+      v.set(w,val);len+=val**2;
+    }
+    for(const [w,n] of v)v.set(w,n/Math.sqrt(len));
+    return v;
+  }
+  const corpus=docs.map(([id,t,words])=>[id,t,vector(words)]);
+  function run(){
+    const q=vector(tokens($('query').value)),out=$('found');
+    out.replaceChildren();
+    if(!q.size){out.textContent='어휘에 있는 영어 단어를 입력해 보세요. 예를 들어 pizza, delicious, service를 검색할 수 있습니다.';return}
+    const best=corpus.map(([id,t,v])=>{
+      let s=0;for(const [w,a] of v)s+=a*(q.get(w)||0);
+      return [id,t,s];
+    }).sort((a,b)=>b[2]-a[2]).slice(0,5);
+    for(const [id,t,s] of best){
+      const row=document.createElement('div');row.className='entry';
+      for(const value of [id,s.toFixed(5),t.slice(0,135)]){
+        const cell=document.createElement(value===id?'b':'span');cell.textContent=value;row.append(cell);
+      }
+      out.append(row);
+    }
+  }
+  $('search').onsubmit=e=>{e.preventDefault();run()};run();
+}
+if($('neg')) connect(['neg','boost'],()=>{
+  const n=+$('neg').value,weight=$('boost').checked?1.5:1;
+  const result=2*((-1)**n)*weight;
+  $('sentence').textContent=($('boost').checked?'정말 ':'')+['좋다','좋지 않다','좋지 않은 것은 아니다'][n];
+  $('calc').textContent='기본 +2 × '+(n%2?'(−1)':'(+1)')+' × '+weight+' = '+(result>0?'+':'')+result+'  ·  '+(result>0?'긍정':'부정');
+});
+if($('person')) connect(['person'],()=>{
+  const r=D.shap.cases[$('person').value], pct=x=>(100*x).toFixed(2)+'%';
+  $('prob').textContent='C'+r.cluster+' · 예측 '+pct(r.probability);
+  const names=['나이','소득','소비 점수','부채 비율','카드 수','연체 횟수'];
+  const sorted=Object.entries(r.contributions).map(([k,v],i)=>[names[i],v]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  $('contrib').textContent='기준 '+pct(D.shap.base)+'에 더한 값  /  '+sorted.map(([name,num])=>name+' '+(num>0?'+':'')+(100*num).toFixed(2)+'%p').join('  ·  ');
+});
+if($('ep')) connect(['ep'],()=>{
+  const epoch=+$('ep').value;
+  $('now').textContent=epoch+'회';
+  const values=D.curve[epoch];
+  $('bars').replaceChildren();
+  ['Zero','Random','He'].forEach((name,i)=>{
+    const row=document.createElement('div');row.className='bar';
+    const val=Number(values[i]);
+    row.innerHTML='<span>'+name+'</span><div><i style="width:'+100*val/2.5+'%"></i></div><b>'+val.toFixed(4)+'</b>';
+    $('bars').append(row);
+  });
+});
+const modal=$('zoom');
+for(const button of document.querySelectorAll('figure button')){
+  button.onclick=()=>{
+    const img=button.querySelector('img');
+    $('large').src=img.src;$('large').alt=img.alt;modal.showModal();
+  };
+}
+$('dismiss').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const links=Array.from(document.querySelectorAll('.nav a'));
+function active(){
+  const j=links.filter(l=>$(l.hash.slice(1)).getBoundingClientRect().top<175).length-1;
+  links.forEach((l,i)=>{l.classList.toggle('current',i===Math.max(0,j))});
+}
+window.addEventListener('scroll',active,{passive:true});active();
+$('print').onclick=()=>window.print();
+</script></body></html>

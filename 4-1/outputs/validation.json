@@ -1,0 +1,34 @@
+{
+  "n": 740,
+  "train": 592,
+  "test": 148,
+  "terms": 1285,
+  "settings": {
+    "sublinear_tf": false,
+    "smooth_idf": true,
+    "norm": "l2",
+    "lowercase": false,
+    "token_pattern": null,
+    "use_idf": true,
+    "binary": false
+  },
+  "tokenizer": "tokenize",
+  "max_error": [
+    2.220446049250313e-16,
+    1.1102230246251565e-16
+  ],
+  "accuracy": 0.8445945945945946,
+  "positive_f1": 0.8496732026143791,
+  "macro_f1": 0.8444170208876092,
+  "confusion": [
+    [
+      60,
+      13
+    ],
+    [
+      10,
+      65
+    ]
+  ],
+  "intercept": 0.010150957328357794
+}

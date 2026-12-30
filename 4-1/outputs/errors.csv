@@ -1,0 +1,24 @@
+﻿id,truth,pred,text,token_logit_terms,unknown
+Y0177,0,1,The service here leaves a lot to be desired.,"{'here': 0.364, 'lot': 0.076, 'service': 0.106}","['desired', 'leaves']"
+Y0489,0,1,"It was attached to a gas station, and that is rarely a good sign.","{'good': 0.673, 'rarely': -0.108, 'station': 0.158}","['attached', 'gas', 'sign']"
+Y0671,0,1,dont go here.,"{'dont': -0.166, 'go': -0.061, 'here': 0.32}",[]
+Y0829,0,1,The service here is fair at best.,"{'best': 0.335, 'here': 0.407, 'service': 0.119}",['fair']
+Y0984,0,1,It sure does beat the nachos at the movies but I would expect a little bit more coming from a restaurant.,"{'beat': 0.168, 'bit': -0.178, 'but': -0.072, 'coming': -0.011, 'does': 0.068, 'little': -0.088, 'more': -0.085, 'nachos': 0.099, 'restaurant': 0.243, 'sure': 0.049, 'would': -0.17}","['expect', 'movies']"
+Y0553,1,0,I would recommend saving room for this!,"{'recommend': -0.056, 'room': -0.075, 'would': -0.325}",['saving']
+Y0740,1,0,Never had anything to complain about here.,"{'about': -0.182, 'had': 0.127, 'here': 0.326, 'never': -0.724}","['anything', 'complain']"
+Y0638,1,0,"I was proven dead wrong by this sushi bar, not only because the quality is great, but the service is fast and the food, impeccable.","{'bar': 0.071, 'because': -0.066, 'but': -0.074, 'fast': 0.072, 'food': -0.024, 'great': 0.543, 'impeccable': 0.076, 'not': -0.482, 'only': -0.09, 'quality': -0.133, 'service': 0.045, 'sushi': -0.089, 'wrong': 0.074}","['dead', 'proven']"
+Y0785,0,1,"The chains, which I'm no fan of, beat this place easily.","{'beat': 0.259, 'fan': 0.075, 'no': -0.412, 'place': 0.107, 'which': 0.006}","['chains', 'easily']"
+Y0928,0,1,It also took her forever to bring us the check when we asked for it.,"{'also': 0.198, 'asked': -0.082, 'bring': -0.048, 'check': 0.193, 'took': -0.085, 'us': -0.083, 'when': -0.059}",['forever']
+Y0440,1,0,"If you're not familiar, check it out.","{'check': 0.235, 'familiar': -0.065, 'not': -0.707, 'out': -0.037, 're': 0.072}",[]
+Y0164,0,1,Avoid at all cost!,"{'all': 0.312, 'avoid': -0.187}",['cost']
+Y0719,1,0,"After one bite, I was hooked.","{'after': -0.388, 'bite': -0.083, 'one': -0.229}",['hooked']
+Y0645,0,1,This place has a lot of promise but fails to deliver.,"{'but': -0.12, 'has': 0.078, 'lot': 0.052, 'place': 0.116, 'promise': 0.219}","['deliver', 'fails']"
+Y0353,1,0,Everyone is treated equally special.,"{'equally': -0.14, 'everyone': -0.079, 'special': 0.094, 'treated': -0.147}",[]
+Y0282,0,1,Service stinks here!,"{'here': 0.542, 'service': 0.158}",['stinks']
+Y0752,1,0,"The wontons were thin, not thick and chewy, almost melt in your mouth.","{'almost': -0.09, 'chewy': -0.07, 'melt': 0.106, 'mouth': 0.08, 'not': -0.606, 'thin': 0.085}","['thick', 'wontons']"
+Y0686,0,1,Total brunch fail.,"{'brunch': 0.245, 'total': -0.195}",['fail']
+Y0997,0,1,Appetite instantly gone.,{'gone': 0.171},"['appetite', 'instantly']"
+Y0310,1,0,I did not expect this to be so good!,"{'did': -0.378, 'good': 1.091, 'not': -1.444}",['expect']
+Y0295,1,0,I didn't know pulled pork could be soooo delicious.,"{'could': 0.105, 'delicious': 0.481, 'did': -0.153, 'know': -0.098, 'not': -0.585, 'pork': -0.006, 'pulled': -0.073, 'soooo': 0.068}",[]
+Y0229,0,1,"As for the ""mains,"" also uninspired.",{'also': 0.632},"['mains', 'uninspired']"
+Y0017,1,0,Highly recommended.,"{'highly': -0.043, 'recommended': -0.089}",[]

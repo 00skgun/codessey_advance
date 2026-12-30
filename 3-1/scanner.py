@@ -1,13 +1,13 @@
 """문서 검출과 투시 변환. GUI와 일괄 평가에서 같은 함수를 호출한다."""
 
 from dataclasses import dataclass
-from math import atan2
 from pathlib import Path
 from typing import Optional, Tuple
 
 import cv2
 import numpy as np
 
+from corners import order_corners
 
 # 사용자가 고르는 고정 출력 크기 (너비, 높이). 검출에는 관여하지 않는다.
 SIZES = {
@@ -91,22 +91,6 @@ def detect_edges(channel: np.ndarray, settings: Settings):
     return blurred, edges
 
 
-def order_corners(points: np.ndarray) -> np.ndarray:
-    """중심 주위를 시계방향으로 돈 뒤, 수평에 가까운 대변 중 위쪽 변부터 읽는다."""
-    points = np.asarray(points, dtype=np.float32).reshape(4, 2)
-    cx, cy = points.mean(axis=0)
-    # 이미지에서 y는 아래로 증가하므로 atan2 오름차순은 시계방향이다.
-    ring = np.array(sorted(points, key=lambda p: atan2(p[1] - cy, p[0] - cx)))
-    sides = np.roll(ring, -1, axis=0) - ring
-    lengths = np.hypot(sides[:, 0], sides[:, 1])
-    if np.any(lengths == 0):
-        raise ValueError("중복된 꼭짓점입니다.")
-    horizontal = np.abs(sides[:, 0]) / lengths
-    pair = max((0, 1), key=lambda i: horizontal[i] + horizontal[i + 2])
-    start = min((pair, pair + 2), key=lambda i: ring[i, 1] + ring[(i + 1) % 4, 1])
-    return np.roll(ring, -start, axis=0)
-
-
 def find_document(edges: np.ndarray) -> Optional[np.ndarray]:
     # 약간 끊긴 엣지를 연결한다. 내부 윤곽도 탐색해 복잡한 배경에 대응한다.
     closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
@@ -126,7 +110,9 @@ def find_document(edges: np.ndarray) -> Optional[np.ndarray]:
             if np.any(points <= 0) or np.any(points >= (w - 1, h - 1)):
                 continue
             if abs(area / cv2.contourArea(quad) - 1) <= 0.15:
-                return order_corners(points)
+                ordered = order_corners(points.tolist())
+                # 정렬을 마친 뒤에만 OpenCV의 면적 비교와 투시 변환에 맞춘다.
+                return np.asarray(ordered, dtype=np.float32)
     return None
 
 

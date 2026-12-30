@@ -1,6 +1,6 @@
 # 3-1 · 사진 속 문서를 반듯하게 펴는 스캐너
 
-**평가 대상은 이 폴더의 [app.py](app.py)와 [scanner.py](scanner.py)다.** 16번 사진을 여는 명령은 `python app.py data/images/16.png --paper landscape`다. GitHub에서는 [측정 결과와 실패 사례](docs/REPORT.md)를 바로 읽을 수 있다.
+**스캐너는 [app.py](app.py), [scanner.py](scanner.py), [corners.py](corners.py)로 구성된다.** 16번 사진을 여는 명령은 `python app.py data/images/16.png --paper landscape`다. GitHub에서는 [측정 결과와 실패 사례](docs/REPORT.md)를 바로 읽을 수 있다.
 
 [분석 보고서와 단계별 발표 자료](report.html)를 브라우저에서 연다. 이미지, 그래프, 대본을 HTML 한 파일에 넣었다. 설치나 서버 연결 없이 사용할 수 있다. 상단 **발표 모드**에서 좌우 방향키로 11장을 넘기고 Esc로 나간다. **처리 과정**에서 성공한 9장 중 하나를 골라 7단계를 비교하고, **성능 평가**에서 사진을 눌러 개별 근거를 확인한다.
 
@@ -47,12 +47,12 @@ py -3.12 -m venv .venv
 | 1 | 이미지 경로로 시작 | [app.py](app.py)의 `input_path`, `main`이 실행 인자 또는 콘솔에서 사진 경로를 받아 GUI와 자동 저장 모드로 분기한다. |
 | 2 | 단계별 창 | [app.py](app.py)의 `WINDOWS`, `interactive`에서 원본, 전처리, Canny, 윤곽, 결과를 다섯 창에 동시에 표시한다. |
 | 3 | 실시간 트랙바 | `createTrackbar` 세 개를 만들고 `getTrackbarPos`로 값을 읽는다. `Settings`가 바뀌면 같은 사진을 다시 처리한다. [창 갱신 테스트](tests/test_scanner.py) |
-| 4 | 문서 검출과 펼침 | [scanner.py](scanner.py)의 `find_document → order_corners → rectify`가 큰 볼록 사각형을 선택해 정면으로 편다. [16번 스캔 결과](outputs/scans/16.png) |
+| 4 | 문서 검출과 펼침 | [scanner.py](scanner.py)의 `find_document`가 큰 볼록 사각형을 찾고 [corners.py](corners.py)의 `order_corners`가 네 점을 정렬한다. `rectify`가 문서를 정면으로 편다. [16번 스캔 결과](outputs/scans/16.png) |
 | 5 | PNG·JPG 저장 | [app.py](app.py)의 `save_scan`이 이진 영상을 넘기고 [scanner.py](scanner.py)의 `save_image`가 인코딩 및 저장 크기를 확인한다. 콘솔에 성공 여부와 절대 경로를 출력한다. |
 | 6 | 원본 20장 평가 | 아래 조건별 표와 [집계 CSV](outputs/summary.csv), [20장 판정표](outputs/metrics.csv)에서 분모와 실패 수를 확인한다. |
 | 7 | 잘못된 입력 | `input_path`, `read_image`, `save_scan`에서 빈 경로·누락·폴더·손상·미검출을 구분한다. [입력 오류 테스트](tests/test_scanner.py) |
-| 8 | 단계별 역할 | 아래 함수별 입출력 표에서 [scanner.py](scanner.py)의 전처리, 경계, 검출, 정렬, 변환, 이진화를 확인한다. |
-| 9 | 네 점 정렬 | `order_corners`가 중심각과 대변의 수평 성분으로 좌상부터 시계 방향으로 정렬한다. [테스트](tests/test_scanner.py)에서 사각형 2개의 입력 순열 24가지씩을 검증한다. |
+| 8 | 단계별 역할 | 아래 함수별 입출력 표에서 [영상 처리](scanner.py)와 [좌표 정렬](corners.py)의 역할을 확인한다. |
+| 9 | 네 점 정렬 | [corners.py](corners.py#L4-L52)에서 외적과 변의 수평도로 직접 정렬한다. [독립 테스트](tests/test_corners.py)에서 사각형 4개의 입력 순서 24가지씩을 검증한다. |
 | 10 | 설정 분리 | `Settings`가 블러 커널과 Low, High를 한 번에 검증한다. GUI, 명령줄, [TRIALS](evaluate.py)가 같은 설정 형식을 재사용한다. |
 | 11 | 새 조건과 기능 | 아래 확장 방법에 입력·검출·출력 규격·실험 조건별 변경 위치를 정리했다. |
 | 12 | 배열과 채널 | `preprocess`, `scan`에서 원본 H×W×3, 단일 채널 H×W, BGR 인덱싱을 확인한다. |
@@ -70,7 +70,7 @@ py -3.12 -m venv .venv
 | `preprocess` | 원본 컬러 영상 | 긴 변을 최대 960픽셀로 줄인 컬러 영상, 흑백 영상, 원본 좌표 복원용 배율을 반환한다. |
 | `detect_edges` | 단일 채널, Settings | 가우시안 블러 영상과 Canny 엣지 지도를 반환한다. 흑백과 파란색 경로에 같은 함수를 쓴다. |
 | `find_document` | 엣지 지도 | 작은 틈을 3×3 닫힘 연산으로 잇고 큰 윤곽부터 검사한다. 화면 면적의 12% 이상이며 볼록한 네 점으로 근사되는 후보를 찾는다. 없으면 None을 반환한다. |
-| `order_corners` | 사각형 좌표 네 쌍 | 순서가 정해진 4×2 float32 좌표를 반환한다. |
+| `order_corners` | 사각형 좌표 네 쌍 | 좌상·우상·우하·좌하 순서의 파이썬 좌표 목록을 반환한다. `find_document`가 정렬 후 OpenCV용 4×2 float32 배열로 변환한다. |
 | `rectify` | 원본, 복원된 네 점, 고정 규격 | 3×3 투시 행렬과 정면 컬러 영상을 만든다. |
 | `binarize` | 정면 컬러 영상 | 31×31 영역의 가중 평균에서 11을 뺀 지역별 기준으로 각 픽셀을 0 또는 255로 나눈다. |
 | `scan` | 컬러 영상, 설정, 규격 | 단계별 영상을 `Scan`에 담는다. 두 경로에 후보가 있으면 사각형 면적을 비교하고, 둘 다 없으면 변환 없이 미검출을 반환한다. |
@@ -80,7 +80,13 @@ py -3.12 -m venv .venv
 
 가우시안 블러는 주변 픽셀과 필터 가중치를 곱해 합산한다. Canny는 기울기의 국소 최댓값을 남긴 뒤 High를 넘는 강한 경계에 연결되는 약한 경계만 따라간다. Low에 미치지 못하는 신호와 고립된 약한 신호는 버린다. Low를 내리면 가는 선이 연결되기도 하지만 글씨와 무늬도 남을 수 있다.
 
-**정렬과 투시 기하.** 네 점의 평균을 중심으로 `atan2(y-cy, x-cx)`를 오름차순 정렬한다. 화면에서 y가 아래로 증가하므로 시계 방향이 된다. 마주 보는 두 변의 수평 성분 비율 합을 비교하고 수평에 더 가까운 쌍 중 중점이 높은 변을 위쪽으로 정한다. 그 시작점부터 **좌상 → 우상 → 우하 → 좌하** 순이다. 글자 방향을 읽지 않기 때문에 45도 회전한 정사각형처럼 방향이 모호한 경우 한계가 있다.
+**정렬과 투시 기하.** [정렬 모듈](corners.py)은 별도 모듈을 가져오지 않고 파이썬 반복문과 산술 연산으로 처리한다. 내장 정렬 함수와 삼각함수도 호출하지 않는다.
+
+1. x가 가장 작은 점에서 출발한다. x가 같으면 y가 작은 점을 고른다. 이 점은 임시 출발점이다.
+2. 현재 점 A와 다음 후보 B에 대해 나머지 두 점 P 각각의 외적 `(Bx-Ax) × (Py-Ay) − (By-Ay) × (Px-Ax)`을 구한다. 화면에서는 y가 아래로 커지므로 두 값이 모두 양수이면 나머지 두 점이 A → B의 오른쪽에 있다. 이 변을 따라가면 볼록한 사각형의 점들이 시계 방향으로 이어진다. 대각선은 두 점이 서로 다른 쪽에 있어 제외된다.
+3. 각 변의 수평도 `|Δx| / √(Δx² + Δy²)`를 구한다. 마주 보는 두 변의 합이 더 큰 쌍에서 중점 y가 작은 변을 윗변으로 삼는다. 목록을 그 시작점에서 잘라 이어 붙이면 **좌상 → 우상 → 우하 → 좌하** 순서가 된다.
+
+[scanner.py 113~115줄](scanner.py#L113-L115)에서 정렬을 마친 좌표만 OpenCV용 배열로 바꾼다. 글자 방향을 읽지 않으므로 45도 회전한 정사각형처럼 윗변이 모호한 경우에는 읽는 방향과 다를 수 있다.
 
 `cv2.getPerspectiveTransform`은 이 네 점과 목표 사각형의 네 점을 대응시켜 3×3 행렬 H를 구한다. `H × (x, y, 1) = (u, v, w)`일 때 영상 좌표는 (u/w, v/w)다. 위치마다 확대 비율이 달라져 사다리꼴이 직사각형으로 펴진다. `cv2.warpPerspective`는 그 행렬에 따라 원본 화소를 보간해 실제 출력 영상을 만든다.
 
@@ -115,13 +121,21 @@ py -3.12 -m venv .venv
 
 ## 재실행
 
+좌표 정렬만 확인하려면 외부 패키지를 불러오지 않는 환경에서 아래 명령을 실행한다. 네 사각형의 입력 순서 96가지와 중복·일직선·오목한 배치 등 잘못된 입력을 검사한다.
+
+```powershell
+python -S -m unittest discover -s tests -p test_corners.py -v
+```
+
+전체 사진과 앱을 검증하려면 다음 명령을 실행한다.
+
 ```powershell
 .\.venv\Scripts\python.exe evaluate.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 - [app.py](app.py)가 경로 입력, 창, 트랙바, PNG/JPG 저장을 관리한다.
-- [scanner.py](scanner.py)가 전처리, 윤곽선 추출, 각도 기반 정렬, 투시 변환과 적응형 이진화를 수행한다. 기준점이나 사진 번호는 이 코드에 들어가지 않는다.
+- [scanner.py](scanner.py)가 전처리, 윤곽선 추출, 투시 변환과 적응형 이진화를 수행한다. 검출한 네 점은 [corners.py](corners.py)에서 정렬한다. 검출 과정에는 기준점이나 사진 번호가 들어가지 않는다.
 - [evaluate.py](evaluate.py)가 기본 설정을 포함한 7개 조합과 흑백 단독 조건을 비교하고 [템플릿](templates/report.html.in)에 결과를 넣어 보고서를 다시 만든다. 대본과 사례 해설은 제출 시점 측정값을 기준으로 작성했다.
 - [조건별 집계](outputs/summary.csv) · [이미지별 판정](outputs/metrics.csv) · [밝기 256단계 빈도](outputs/histograms.csv) · [파라미터 실험 160행](outputs/experiments.csv) · [기울기 모의 실험](outputs/tilts.csv) · [스캔본 9장](outputs/scans/)
 - [테스트](tests/test_scanner.py)는 좌표 순열, 잘못된 변환, 빈 화면, 최소 면적, 고정 크기, 입력 오류, 한글 경로, 밝기 빈도, 표준 원본 재평가 등을 검사한다.
